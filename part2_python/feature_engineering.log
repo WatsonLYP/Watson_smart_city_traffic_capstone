@@ -1,0 +1,13 @@
+2026-12-08 20:36:35,799 | INFO | __main__ | Starting Part 2 feature engineering.
+2026-12-08 20:36:35,907 | INFO | __main__ | Feature engineering input shape: 48187 rows and 9 columns.
+2026-12-08 20:36:35,935 | INFO | __main__ | Derived complete holiday-date labels from 61 source holiday rows; 1409 weather records occur on labelled holiday dates.
+2026-12-08 20:36:36,745 | INFO | __main__ | Consolidated 48187 weather records into 40575 unique timestamp observations.
+2026-12-08 20:36:36,745 | INFO | __main__ | Created 11 binary weather-category columns.
+2026-12-08 20:36:36,768 | INFO | __main__ | Created calendar, weekend, holiday, and cyclical hour/day-of-week features.
+2026-12-08 20:36:36,791 | INFO | __main__ | Created low-visibility, severe-weather, precipitation, condition-count, and Celsius features.
+2026-12-08 20:36:36,802 | INFO | __main__ | Created min-max scaled versions of 4 continuous predictor variables.
+2026-12-08 20:36:36,820 | INFO | __main__ | Created quartile-based congestion_category with Low, Medium, High, and Severe levels.
+2026-12-08 20:36:36,822 | INFO | __main__ | Feature engineering output shape: 40575 rows and 39 columns.
+2026-12-08 20:36:36,825 | INFO | __main__ | Feature validation passed for 40575 rows and 39 columns.
+2026-12-08 20:36:37,543 | INFO | __main__ | Saved ML-ready feature dataset to C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\data\processed\metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 20:36:37,546 | INFO | __main__ | Feature engineering completed successfully.
