@@ -1,0 +1,12 @@
+weather_condition,observation_count_absent,observation_count_present,mean_traffic_volume_absent,mean_traffic_volume_present,mean_difference_present_minus_absent,present_sample_flag
+Squall,40571.0,4.0,3290.77,2061.75,-1229.02,Low frequency
+Fog,39663.0,912.0,3304.15,2703.72,-600.43,Sufficient for descriptive comparison
+Mist,34635.0,5940.0,3351.97,2933.08,-418.89,Sufficient for descriptive comparison
+Clear,27204.0,13371.0,3406.11,3055.74,-350.37,Sufficient for descriptive comparison
+Snow,37780.0,2795.0,3311.46,3009.33,-302.13,Sufficient for descriptive comparison
+Thunderstorm,39565.0,1010.0,3297.82,3009.92,-287.9,Sufficient for descriptive comparison
+Smoke,40555.0,20.0,3290.68,3237.65,-53.03,Low frequency
+Drizzle,38783.0,1792.0,3290.84,3286.56,-4.28,Sufficient for descriptive comparison
+Rain,35012.0,5563.0,3285.6,3322.44,36.84,Sufficient for descriptive comparison
+Haze,39216.0,1359.0,3283.35,3501.29,217.94,Sufficient for descriptive comparison
+Clouds,25448.0,15127.0,3096.69,3616.95,520.26,Sufficient for descriptive comparison

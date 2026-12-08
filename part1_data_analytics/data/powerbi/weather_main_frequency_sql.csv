@@ -1,0 +1,12 @@
+weather_main,record_count,unique_timestamps,percentage_of_weather_records
+Clouds,15158,15127,31.46
+Clear,13384,13371,27.78
+Mist,5949,5940,12.35
+Rain,5672,5563,11.77
+Snow,2875,2795,5.97
+Drizzle,1820,1792,3.78
+Haze,1360,1359,2.82
+Thunderstorm,1033,1010,2.14
+Fog,912,912,1.89
+Smoke,20,20,0.04
+Squall,4,4,0.01

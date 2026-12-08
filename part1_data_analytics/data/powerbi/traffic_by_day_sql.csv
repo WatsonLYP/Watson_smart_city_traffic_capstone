@@ -1,0 +1,8 @@
+day_of_week,day_order,observation_count,mean_traffic_volume,minimum_traffic_volume,maximum_traffic_volume
+Monday,1,5799,3313.56,123,7117
+Tuesday,2,5703,3534.72,125,7217
+Wednesday,3,5803,3608.28,1,7192
+Thursday,4,5797,3653.91,1,7280
+Friday,5,5877,3674.78,10,7241
+Saturday,6,5784,2822.56,0,6470
+Sunday,7,5812,2426.25,3,6645

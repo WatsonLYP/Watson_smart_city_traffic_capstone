@@ -1,0 +1,86 @@
+weather_combination,weather_category_count,timestamp_count
+Clouds,1,15116
+Clear,1,13364
+Rain,1,2628
+Mist,1,1936
+Snow,1,1248
+"Mist, Snow",2,749
+"Mist, Rain",2,578
+"Drizzle, Mist, Rain",3,571
+"Drizzle, Rain",2,558
+"Fog, Mist",2,491
+Haze,1,462
+"Haze, Mist",2,375
+"Rain, Thunderstorm",2,336
+"Mist, Rain, Thunderstorm",3,263
+Thunderstorm,1,238
+Drizzle,1,179
+"Haze, Snow",2,159
+"Drizzle, Mist",2,146
+"Mist, Rain, Snow",3,146
+"Fog, Mist, Snow",3,117
+"Haze, Mist, Snow",3,113
+"Rain, Snow",2,72
+"Fog, Haze, Mist",3,70
+"Drizzle, Mist, Rain, Thunderstorm",4,55
+Fog,1,52
+"Drizzle, Mist, Rain, Snow",4,50
+"Drizzle, Rain, Thunderstorm",3,50
+"Fog, Mist, Rain",3,47
+"Fog, Snow",2,37
+"Haze, Rain",2,34
+"Drizzle, Fog, Mist",3,29
+"Haze, Mist, Rain",3,28
+"Drizzle, Haze, Mist, Rain",4,27
+"Drizzle, Mist, Snow",3,26
+"Mist, Thunderstorm",2,23
+"Drizzle, Fog, Mist, Rain",4,20
+"Drizzle, Rain, Snow",3,19
+"Haze, Smoke",2,14
+"Drizzle, Haze, Mist",3,11
+"Fog, Mist, Rain, Snow",4,11
+"Drizzle, Snow",2,9
+"Drizzle, Haze, Rain",3,8
+"Drizzle, Thunderstorm",2,8
+"Clear, Clouds",2,7
+"Fog, Rain",2,7
+"Haze, Mist, Rain, Snow",4,7
+"Haze, Mist, Rain, Thunderstorm",4,7
+"Fog, Haze, Mist, Snow",4,5
+"Drizzle, Fog, Mist, Rain, Snow",5,4
+"Drizzle, Haze, Mist, Snow",4,4
+"Fog, Haze",2,4
+"Haze, Rain, Thunderstorm",3,4
+"Drizzle, Fog, Haze, Mist",4,3
+"Fog, Mist, Rain, Thunderstorm",4,3
+"Haze, Rain, Snow",3,3
+"Clouds, Haze",2,2
+"Clouds, Rain",2,2
+"Drizzle, Haze",2,2
+"Drizzle, Haze, Mist, Rain, Smoke",5,2
+"Drizzle, Haze, Mist, Rain, Snow",5,2
+"Drizzle, Haze, Mist, Rain, Thunderstorm",5,2
+"Drizzle, Mist, Rain, Snow, Thunderstorm",5,2
+"Drizzle, Mist, Thunderstorm",3,2
+"Fog, Haze, Mist, Rain, Snow",5,2
+"Haze, Mist, Rain, Smoke",4,2
+"Mist, Rain, Snow, Thunderstorm",4,2
+"Mist, Rain, Squall, Thunderstorm",4,2
+"Rain, Snow, Thunderstorm",3,2
+Smoke,1,2
+"Drizzle, Fog, Rain, Snow",4,1
+"Drizzle, Fog, Rain, Thunderstorm",4,1
+"Drizzle, Haze, Mist, Thunderstorm",4,1
+"Fog, Haze, Mist, Rain",4,1
+"Fog, Haze, Mist, Rain, Thunderstorm",5,1
+"Fog, Haze, Rain, Snow",4,1
+"Fog, Haze, Snow",3,1
+"Fog, Mist, Snow, Thunderstorm",4,1
+"Fog, Mist, Thunderstorm",3,1
+"Fog, Rain, Thunderstorm",3,1
+"Fog, Snow, Thunderstorm",3,1
+"Haze, Mist, Thunderstorm",3,1
+"Haze, Thunderstorm",2,1
+"Mist, Snow, Thunderstorm",3,1
+"Rain, Squall, Thunderstorm",3,1
+Squall,1,1

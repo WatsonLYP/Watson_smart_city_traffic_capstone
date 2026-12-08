@@ -1,0 +1,3 @@
+holiday_status,number_of_dates,observation_count,mean_traffic_volume,average_hourly_traffic,minimum_traffic_volume,maximum_traffic_volume
+Holiday,53,1203,2558.74,2558.74,125,6823
+Non-Holiday,1807,39372,3313.01,3313.01,0,7280

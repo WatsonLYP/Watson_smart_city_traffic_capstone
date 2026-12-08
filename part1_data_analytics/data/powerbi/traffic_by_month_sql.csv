@@ -1,0 +1,13 @@
+month_number,month_name,observation_count,mean_traffic_volume,minimum_traffic_volume,maximum_traffic_volume
+1,January,3255,3060.22,185,6945
+2,February,3104,3230.79,212,7154
+3,March,3289,3382.46,211,7280
+4,April,3417,3373.74,151,7260
+5,May,3608,3378.41,123,7130
+6,June,3265,3421.88,249,7037
+7,July,4280,3237.7,0,7090
+8,August,3705,3430.32,9,7023
+9,September,3231,3318.85,1,7117
+10,October,2982,3388.04,210,7094
+11,November,3102,3215.94,186,7189
+12,December,3337,3040.19,113,7051

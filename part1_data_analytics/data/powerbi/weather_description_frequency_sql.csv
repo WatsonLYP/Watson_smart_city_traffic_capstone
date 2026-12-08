@@ -1,0 +1,39 @@
+weather_main,weather_description,record_count,unique_timestamps
+Clear,sky is clear,11659,11647
+Clear,Sky is Clear,1725,1725
+Clouds,overcast clouds,5079,5073
+Clouds,broken clouds,4663,4657
+Clouds,scattered clouds,3460,3456
+Clouds,few clouds,1956,1951
+Drizzle,light intensity drizzle,1099,1099
+Drizzle,drizzle,651,649
+Drizzle,heavy intensity drizzle,64,64
+Drizzle,shower drizzle,6,6
+Fog,fog,912,912
+Haze,haze,1360,1359
+Mist,mist,5949,5940
+Rain,light rain,3372,3366
+Rain,moderate rain,1664,1660
+Rain,heavy intensity rain,467,467
+Rain,proximity shower rain,136,136
+Rain,very heavy rain,18,18
+Rain,light intensity shower rain,13,12
+Rain,freezing rain,2,2
+Smoke,smoke,20,20
+Snow,light snow,1945,1938
+Snow,heavy snow,616,616
+Snow,snow,293,293
+Snow,light shower snow,11,11
+Snow,light rain and snow,6,6
+Snow,sleet,3,3
+Snow,shower snow,1,1
+Squall,SQUALLS,4,4
+Thunderstorm,proximity thunderstorm,673,673
+Thunderstorm,thunderstorm,124,123
+Thunderstorm,thunderstorm with heavy rain,63,63
+Thunderstorm,thunderstorm with light rain,54,54
+Thunderstorm,proximity thunderstorm with rain,52,52
+Thunderstorm,thunderstorm with rain,37,37
+Thunderstorm,thunderstorm with light drizzle,15,15
+Thunderstorm,proximity thunderstorm with drizzle,13,13
+Thunderstorm,thunderstorm with drizzle,2,2
