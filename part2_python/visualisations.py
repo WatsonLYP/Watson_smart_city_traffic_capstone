@@ -54,7 +54,7 @@ def default_paths() -> tuple[Path, Path, Path, Path]:
         root / "data" / "processed" / "metro_traffic_features.csv",
         root / "part2_python" / "figures",
         root / "part2_python" / "figures" / "interpretations.md",
-        root / "part2_python" / "visualisations.log",
+        root / "part2_python" / "logs" / "visualisations.log",
     )
 
 

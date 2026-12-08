@@ -25,7 +25,7 @@ def default_paths() -> tuple[Path, Path]:
     root = repository_root()
     return (
         root / "data" / "processed" / "metro_traffic_features.csv",
-        root / "part2_python" / "traffic_cli.log",
+        root / "part2_python" / "logs" / "traffic_cli.log",
     )
 
 

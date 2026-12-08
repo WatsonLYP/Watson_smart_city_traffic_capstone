@@ -30,7 +30,7 @@ def default_paths() -> tuple[Path, Path, Path]:
     return (
         root / "data" / "raw" / "Metro_Interstate_Traffic_Volume.csv",
         root / "data" / "processed" / "metro_traffic_cleaned.csv",
-        root / "part2_python" / "pipeline.log",
+        root / "part2_python" / "logs" / "pipeline.log",
     )
 
 

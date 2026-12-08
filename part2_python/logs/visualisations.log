@@ -1,0 +1,9 @@
+2026-12-08 22:27:08,539 | INFO | __main__ | Starting Part 2 traffic visualisations.
+2026-12-08 22:27:08,726 | INFO | __main__ | Loaded feature dataset from C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\data\processed\metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:27:08,999 | INFO | __main__ | Saved figure: C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\part2_python\figures\01_average_traffic_by_hour.png
+2026-12-08 22:27:09,285 | INFO | __main__ | Saved figure: C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\part2_python\figures\02_weekday_weekend_by_hour.png
+2026-12-08 22:27:09,833 | INFO | __main__ | Saved figure: C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\part2_python\figures\03_temperature_vs_traffic.png
+2026-12-08 22:27:10,020 | INFO | __main__ | Saved figure: C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\part2_python\figures\04_congestion_category_distribution.png
+2026-12-08 22:27:10,022 | INFO | __main__ | Saved visualisation interpretations: C:\Users\watso\OneDrive\Documents\GitHub\Watson_smart_city_traffic_capstone\part2_python\figures\interpretations.md
+2026-12-08 22:27:10,023 | INFO | __main__ | Created and validated 4 Matplotlib figures.
+2026-12-08 22:27:10,025 | INFO | __main__ | Traffic visualisations completed successfully.

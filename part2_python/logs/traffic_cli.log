@@ -1,0 +1,11 @@
+2026-12-08 22:27:30,773 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:27:30,774 | INFO | __main__ | Command invoked: lookup | arguments: {'timestamp': '2017-09-04 08:00:00'}
+2026-12-08 22:27:40,966 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:27:40,967 | INFO | __main__ | Command invoked: compare-day-type | arguments: {}
+2026-12-08 22:27:50,961 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:27:50,962 | INFO | __main__ | Command invoked: recommend | arguments: {'day_type': 'weekday', 'top': 3}
+2026-12-08 22:28:08,989 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:28:08,990 | INFO | __main__ | Command invoked: weather-summary | arguments: {'condition': 'Rain'}
+2026-12-08 22:28:16,576 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 22:28:16,576 | INFO | __main__ | Command invoked: lookup | arguments: {'timestamp': 'not-a-date'}
+2026-12-08 22:28:16,577 | ERROR | __main__ | Command failed: Invalid timestamp 'not-a-date'; expected %Y-%m-%d %H:%M:%S.
