@@ -1,0 +1,13 @@
+2026-12-08 21:42:30,875 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:42:30,875 | INFO | __main__ | Command invoked: lookup | arguments: {'timestamp': '2017-09-04 08:00:00'}
+2026-12-08 21:42:50,865 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:42:50,866 | INFO | __main__ | Command invoked: high-traffic | arguments: {'limit': 5, 'minimum': 5500}
+2026-12-08 21:43:08,634 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:43:08,635 | INFO | __main__ | Command invoked: compare-day-type | arguments: {}
+2026-12-08 21:43:26,531 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:43:26,532 | INFO | __main__ | Command invoked: recommend | arguments: {'day_type': 'weekday', 'top': 3}
+2026-12-08 21:43:43,088 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:43:43,088 | INFO | __main__ | Command invoked: weather-summary | arguments: {'condition': 'Rain'}
+2026-12-08 21:44:30,207 | INFO | __main__ | Loaded CLI dataset from data/processed/metro_traffic_features.csv with 40575 rows and 39 columns.
+2026-12-08 21:44:30,208 | INFO | __main__ | Command invoked: lookup | arguments: {'timestamp': '2026-13-32 08:00:00'}
+2026-12-08 21:44:30,209 | ERROR | __main__ | Command failed: Invalid timestamp '2026-13-32 08:00:00'; expected %Y-%m-%d %H:%M:%S.
