@@ -1,0 +1,81 @@
+{
+  "column_count": 40,
+  "common_predictors": [
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "temp_celsius",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "has_precipitation",
+    "weather_condition_count",
+    "weather_clear",
+    "weather_clouds",
+    "weather_drizzle",
+    "weather_fog",
+    "weather_haze",
+    "weather_mist",
+    "weather_rain",
+    "weather_smoke",
+    "weather_snow",
+    "weather_squall",
+    "weather_thunderstorm"
+  ],
+  "congestion_quartiles": {
+    "q1": 1248.5,
+    "q2": 3427.0,
+    "q3": 4952.0
+  },
+  "date_range": {
+    "end": "2018-09-30 23:00:00",
+    "start": "2012-10-02 09:00:00"
+  },
+  "future_validation": {
+    "recommended_cross_validator": "sklearn.model_selection.TimeSeriesSplit",
+    "shuffle": false
+  },
+  "leakage_exclusions": [
+    "traffic_volume",
+    "congestion_category",
+    "high_risk",
+    "is_low_visibility",
+    "is_severe_weather",
+    "temp_celsius_scaled",
+    "rain_1h_scaled",
+    "snow_1h_scaled",
+    "clouds_all_scaled"
+  ],
+  "manifest_version": 1,
+  "proxy_label": {
+    "description": "high_risk = 1 when congestion_category is High or Severe and either is_severe_weather = 1 or is_low_visibility = 1; otherwise 0. This is a synthetic proxy for classification demonstration, not an observed accident outcome.",
+    "limitation": "This proxy is not an observed accident outcome and is suitable only for demonstrating the classification workflow.",
+    "name": "high_risk",
+    "negative_count": 36658,
+    "positive_count": 3917,
+    "positive_rate": 0.09653727664818237
+  },
+  "row_count": 40575,
+  "scaling_policy": "Part 2 dataset-level scaled columns are excluded. Any estimator scaling must be fitted on training data only inside a modelling pipeline.",
+  "source_dataset": "data/processed/metro_traffic_features.csv",
+  "source_sha256": "e187d951b0b4e2a33a21fd2951244161774235945488e37c605aa178bdba1d40",
+  "split": {
+    "method": "chronological_holdout",
+    "split_index": 32460,
+    "test_end": "2018-09-30 23:00:00",
+    "test_fraction_requested": 0.2,
+    "test_rows": 8115,
+    "test_start": "2017-10-26 18:00:00",
+    "train_end": "2017-10-26 17:00:00",
+    "train_rows": 32460,
+    "train_start": "2012-10-02 09:00:00"
+  },
+  "targets": {
+    "classification": "high_risk",
+    "regression": "traffic_volume"
+  }
+}
