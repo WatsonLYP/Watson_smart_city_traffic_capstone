@@ -1,12 +1,8 @@
-"""Train and evaluate baseline and ensemble traffic-volume regressors."""
+"""Train, evaluate, and visualise baseline and ensemble traffic regressors."""
 from __future__ import annotations
 
-import argparse
-import json
-import logging
-import sys
+import argparse, json, logging, sys
 from pathlib import Path
-
 import joblib
 import matplotlib
 matplotlib.use("Agg")
@@ -20,179 +16,155 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 LOGGER = logging.getLogger(__name__)
-DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 RANDOM_STATE = 42
+TEST_CAPTION = "Evaluation: latest chronological 20% holdout"
 
 
 def repository_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
-def default_paths() -> tuple[Path, ...]:
-    root = repository_root()
-    part3 = root / "part3_machine_learning"
-    return (
-        part3 / "data" / "train_data.csv",
-        part3 / "data" / "test_data.csv",
-        part3 / "data" / "feature_manifest.json",
-        part3 / "models",
-        part3 / "metrics",
-        part3 / "figures",
-        part3 / "logs" / "regression_training.log",
-    )
+def paths():
+    p = repository_root() / "part3_machine_learning"
+    return (p/"data/train_data.csv", p/"data/test_data.csv", p/"data/feature_manifest.json",
+            p/"models", p/"metrics", p/"figures", p/"logs/regression_training.log")
 
 
-def parse_arguments() -> argparse.Namespace:
-    train, test, manifest, models, metrics, figures, log = default_paths()
-    parser = argparse.ArgumentParser(description="Train Part 3 traffic-volume regression models.")
-    parser.add_argument("--train", type=Path, default=train)
-    parser.add_argument("--test", type=Path, default=test)
-    parser.add_argument("--manifest", type=Path, default=manifest)
-    parser.add_argument("--models-dir", type=Path, default=models)
-    parser.add_argument("--metrics-dir", type=Path, default=metrics)
-    parser.add_argument("--figures-dir", type=Path, default=figures)
-    parser.add_argument("--log-file", type=Path, default=log)
-    parser.add_argument("--trees", type=int, default=300)
-    parser.add_argument("--max-depth", type=int, default=18)
-    parser.add_argument("--debug", action="store_true")
-    return parser.parse_args()
+def arguments():
+    train, test, manifest, models, metrics, figures, log = paths()
+    ap = argparse.ArgumentParser(description="Train Part 3 traffic-volume regression models.")
+    for flag, default in [("--train",train),("--test",test),("--manifest",manifest),
+                          ("--models-dir",models),("--metrics-dir",metrics),
+                          ("--figures-dir",figures),("--log-file",log)]:
+        ap.add_argument(flag, type=Path, default=default)
+    ap.add_argument("--trees", type=int, default=300)
+    ap.add_argument("--max-depth", type=int, default=18)
+    ap.add_argument("--debug", action="store_true")
+    return ap.parse_args()
 
 
-def safe_path(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(repository_root().resolve()).as_posix()
-    except ValueError:
-        return path.name
+def safe(path: Path) -> str:
+    try: return path.resolve().relative_to(repository_root().resolve()).as_posix()
+    except ValueError: return path.name
 
 
-def configure_logging(path: Path, debug: bool) -> None:
+def logging_setup(path: Path, debug: bool):
     path.parent.mkdir(parents=True, exist_ok=True)
     level = logging.DEBUG if debug else logging.INFO
-    formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+    fmt = logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
     LOGGER.setLevel(level); LOGGER.handlers.clear(); LOGGER.propagate = False
-    for handler in (logging.StreamHandler(), logging.FileHandler(path, mode="w", encoding="utf-8")):
-        handler.setLevel(level); handler.setFormatter(formatter); LOGGER.addHandler(handler)
+    for h in (logging.StreamHandler(), logging.FileHandler(path, mode="w", encoding="utf-8")):
+        h.setLevel(level); h.setFormatter(fmt); LOGGER.addHandler(h)
 
 
-def load_inputs(train_path: Path, test_path: Path, manifest_path: Path):
-    try:
-        train = pd.read_csv(train_path)
-        test = pd.read_csv(test_path)
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, pd.errors.ParserError):
-        LOGGER.error("Unable to load regression inputs.", exc_info=True)
-        raise
-    predictors = manifest.get("common_predictors", [])
-    target = manifest.get("targets", {}).get("regression")
-    if not predictors or target != "traffic_volume":
-        raise ValueError("Manifest does not define the expected regression target and predictors.")
-    required = set(predictors + [target, "date_time"])
-    for name, frame in (("train", train), ("test", test)):
-        missing = sorted(required.difference(frame.columns))
-        if missing: raise ValueError(f"{name} data is missing columns: {missing}")
-        if frame[predictors + [target]].isna().any().any():
-            raise ValueError(f"{name} data contains missing predictor or target values.")
-    LOGGER.info("Loaded regression data: train=%d rows, test=%d rows, predictors=%d.", len(train), len(test), len(predictors))
-    return train, test, manifest, predictors, target
+def load(args):
+    train = pd.read_csv(args.train); test = pd.read_csv(args.test)
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    features = manifest["common_predictors"]; target = manifest["targets"]["regression"]
+    required = set(features + [target, "date_time"])
+    for label, frame in (("train",train),("test",test)):
+        missing = sorted(required - set(frame.columns))
+        if missing: raise ValueError(f"{label} data missing columns: {missing}")
+        if frame[features+[target]].isna().any().any(): raise ValueError(f"{label} data has missing model values")
+    LOGGER.info("Loaded regression data: train=%d, test=%d, predictors=%d.", len(train),len(test),len(features))
+    LOGGER.debug("Predictors: %s", features)
+    return train, test, features, target
 
 
-def build_models(trees: int, max_depth: int):
-    if trees <= 0: raise ValueError("--trees must be greater than zero.")
-    if max_depth <= 0: raise ValueError("--max-depth must be greater than zero.")
+def model_set(args):
+    if args.trees <= 0 or args.max_depth <= 0: raise ValueError("trees and max-depth must be positive")
     return {
-        "linear_regression": Pipeline([
-            ("scale", StandardScaler()),
-            ("model", LinearRegression()),
-        ]),
+        "linear_regression": Pipeline([("scale",StandardScaler()),("model",LinearRegression())]),
         "random_forest_regressor": RandomForestRegressor(
-            n_estimators=trees, max_depth=max_depth, min_samples_leaf=2,
-            random_state=RANDOM_STATE, n_jobs=-1,
-        ),
+            n_estimators=args.trees,max_depth=args.max_depth,min_samples_leaf=2,
+            random_state=RANDOM_STATE,n_jobs=-1),
     }
 
 
-def evaluate(name: str, model, x_train, y_train, x_test, y_test):
-    LOGGER.info("Training regression model: %s.", name)
-    model.fit(x_train, y_train)
-    predicted = model.predict(x_test)
-    metrics = {
-        "model": name,
-        "mae": float(mean_absolute_error(y_test, predicted)),
-        "rmse": float(np.sqrt(mean_squared_error(y_test, predicted))),
-        "r2": float(r2_score(y_test, predicted)),
-        "train_rows": int(len(x_train)),
-        "test_rows": int(len(x_test)),
-    }
-    LOGGER.info("%s metrics: MAE=%.4f, RMSE=%.4f, R2=%.6f.", name, metrics["mae"], metrics["rmse"], metrics["r2"])
-    return model, predicted, metrics
+def fit_models(args, train, test, features, target):
+    rows=[]; frames=[]
+    for name, model in model_set(args).items():
+        LOGGER.info("Training regression model: %s.", name)
+        model.fit(train[features],train[target]); pred=model.predict(test[features])
+        row={"model":name,"mae":mean_absolute_error(test[target],pred),
+             "rmse":np.sqrt(mean_squared_error(test[target],pred)),
+             "r2":r2_score(test[target],pred),"train_rows":len(train),"test_rows":len(test)}
+        rows.append(row)
+        frames.append(pd.DataFrame({"date_time":test.date_time,"model":name,"actual":test[target],
+                                    "predicted":pred,"residual":test[target].to_numpy()-pred}))
+        joblib.dump(model,args.models_dir/f"{name}.joblib")
+        LOGGER.info("%s: MAE=%.2f RMSE=%.2f R2=%.4f.",name,row["mae"],row["rmse"],row["r2"])
+    return pd.DataFrame(rows).sort_values("mae"), pd.concat(frames,ignore_index=True)
 
 
-def save_actual_predicted(predictions: pd.DataFrame, output: Path) -> None:
-    models = predictions["model"].unique()
-    fig, axes = plt.subplots(1, len(models), figsize=(6.3 * len(models), 5.2), squeeze=False)
-    low = float(min(predictions["actual"].min(), predictions["predicted"].min()))
-    high = float(max(predictions["actual"].max(), predictions["predicted"].max()))
-    for ax, name in zip(axes[0], models):
-        subset = predictions.loc[predictions["model"].eq(name)]
-        ax.scatter(subset["actual"], subset["predicted"], s=10, alpha=.3)
-        ax.plot([low, high], [low, high], linestyle="--", linewidth=1.5)
-        ax.set(title=name.replace("_", " ").title(), xlabel="Actual traffic volume", ylabel="Predicted traffic volume")
-        ax.grid(alpha=.2)
-    fig.suptitle("Regression: Actual versus Predicted Traffic Volume")
-    fig.tight_layout(); fig.savefig(output, dpi=150, bbox_inches="tight"); plt.close(fig)
+def metric_map(metrics):
+    return metrics.set_index("model").to_dict("index")
 
 
-def save_residuals(predictions: pd.DataFrame, output: Path) -> None:
-    models = predictions["model"].unique()
-    fig, axes = plt.subplots(1, len(models), figsize=(6.3 * len(models), 5.2), squeeze=False)
-    for ax, name in zip(axes[0], models):
-        subset = predictions.loc[predictions["model"].eq(name)]
-        residual = subset["actual"] - subset["predicted"]
-        ax.scatter(subset["predicted"], residual, s=10, alpha=.3)
-        ax.axhline(0, linestyle="--", linewidth=1.5)
-        ax.set(title=name.replace("_", " ").title(), xlabel="Predicted traffic volume", ylabel="Residual (actual - predicted)")
-        ax.grid(alpha=.2)
-    fig.suptitle("Regression Residual Diagnostics")
-    fig.tight_layout(); fig.savefig(output, dpi=150, bbox_inches="tight"); plt.close(fig)
+def actual_plot(predictions, metrics, output):
+    names=list(predictions.model.unique()); values=metric_map(metrics)
+    low=float(min(predictions.actual.min(),predictions.predicted.min())); high=float(max(predictions.actual.max(),predictions.predicted.max()))
+    pad=(high-low)*.04; limits=(low-pad,high+pad)
+    fig,axes=plt.subplots(1,len(names),figsize=(6.5*len(names),5.5),sharex=True,sharey=True,squeeze=False)
+    for ax,name in zip(axes[0],names):
+        d=predictions[predictions.model.eq(name)]; m=values[name]
+        ax.scatter(d.actual,d.predicted,s=9,alpha=.27)
+        ax.plot(limits,limits,"--",linewidth=1.5)
+        ax.set_xlim(limits); ax.set_ylim(limits); ax.set_aspect("equal",adjustable="box")
+        ax.set_title(f"{name.replace('_',' ').title()}\nMAE={m['mae']:.1f} | R²={m['r2']:.3f}")
+        ax.set_xlabel("Actual traffic volume"); ax.set_ylabel("Predicted traffic volume"); ax.grid(alpha=.2)
+    fig.suptitle("Regression: Actual versus Predicted Traffic Volume",y=.98)
+    fig.text(.5,.015,TEST_CAPTION,ha="center",fontsize=9)
+    fig.tight_layout(rect=(0,.035,1,.95)); fig.savefig(output,dpi=150,bbox_inches="tight"); plt.close(fig)
 
 
-def run(args: argparse.Namespace) -> None:
-    train, test, _, predictors, target = load_inputs(args.train, args.test, args.manifest)
-    x_train, y_train = train[predictors], train[target]
-    x_test, y_test = test[predictors], test[target]
-    args.models_dir.mkdir(parents=True, exist_ok=True)
-    args.metrics_dir.mkdir(parents=True, exist_ok=True)
-    args.figures_dir.mkdir(parents=True, exist_ok=True)
-    metric_rows, prediction_frames = [], []
-    for name, candidate in build_models(args.trees, args.max_depth).items():
-        model, predicted, row = evaluate(name, candidate, x_train, y_train, x_test, y_test)
-        model_path = args.models_dir / f"{name}.joblib"
-        joblib.dump(model, model_path); LOGGER.info("Saved model to %s.", safe_path(model_path))
-        metric_rows.append(row)
-        prediction_frames.append(pd.DataFrame({
-            "date_time": test["date_time"], "model": name,
-            "actual": y_test.to_numpy(), "predicted": predicted,
-            "residual": y_test.to_numpy() - predicted,
-        }))
-    metrics = pd.DataFrame(metric_rows).sort_values("mae").reset_index(drop=True)
-    predictions = pd.concat(prediction_frames, ignore_index=True)
-    metrics_path = args.metrics_dir / "regression_metrics.csv"
-    predictions_path = args.metrics_dir / "regression_predictions.csv"
-    metrics.to_csv(metrics_path, index=False); predictions.to_csv(predictions_path, index=False)
-    actual_path = args.figures_dir / "regression_actual_vs_predicted.png"
-    residual_path = args.figures_dir / "regression_residuals.png"
-    save_actual_predicted(predictions, actual_path); save_residuals(predictions, residual_path)
-    LOGGER.info("Best regression model by MAE: %s.", metrics.iloc[0]["model"])
-    LOGGER.info("Saved regression metrics, predictions, and 2 figures.")
+def residual_plot(predictions, metrics, output):
+    names=list(predictions.model.unique()); values=metric_map(metrics)
+    max_abs=float(np.abs(predictions.residual).max())*1.04
+    fig,axes=plt.subplots(1,len(names),figsize=(6.5*len(names),5.5),sharey=True,squeeze=False)
+    for ax,name in zip(axes[0],names):
+        d=predictions[predictions.model.eq(name)]; m=values[name]
+        ax.scatter(d.predicted,d.residual,s=9,alpha=.27); ax.axhline(0,linestyle="--",linewidth=1.5)
+        ax.set_ylim(-max_abs,max_abs)
+        ax.set_title(f"{name.replace('_',' ').title()}\nRMSE={m['rmse']:.1f} | R²={m['r2']:.3f}")
+        ax.set_xlabel("Predicted traffic volume"); ax.set_ylabel("Residual (actual - predicted)"); ax.grid(alpha=.2)
+    fig.suptitle("Regression Residual Diagnostics",y=.98)
+    fig.text(.5,.015,TEST_CAPTION,ha="center",fontsize=9)
+    fig.tight_layout(rect=(0,.035,1,.95)); fig.savefig(output,dpi=150,bbox_inches="tight"); plt.close(fig)
 
 
-def main() -> int:
-    args = parse_arguments(); configure_logging(args.log_file, args.debug)
-    LOGGER.info("Starting supervised regression training.")
+def residual_distribution(predictions, metrics, output):
+    names=list(predictions.model.unique()); values=metric_map(metrics)
+    low=float(predictions.residual.quantile(.005)); high=float(predictions.residual.quantile(.995))
+    bins=np.linspace(low,high,70)
+    fig,axes=plt.subplots(1,len(names),figsize=(6.5*len(names),4.8),sharex=True,sharey=True,squeeze=False)
+    for ax,name in zip(axes[0],names):
+        d=predictions[predictions.model.eq(name)]; m=values[name]
+        ax.hist(d.residual,bins=bins,alpha=.78,edgecolor="white"); ax.axvline(0,linestyle="--",linewidth=1.5)
+        ax.set_title(f"{name.replace('_',' ').title()}\nMAE={m['mae']:.1f} | RMSE={m['rmse']:.1f}")
+        ax.set_xlabel("Residual (actual - predicted)"); ax.set_ylabel("Observations"); ax.grid(axis="y",alpha=.2)
+    fig.suptitle("Regression Residual Distributions (0.5th–99.5th Percentiles)",y=.98)
+    fig.text(.5,.015,TEST_CAPTION,ha="center",fontsize=9)
+    fig.tight_layout(rect=(0,.035,1,.95)); fig.savefig(output,dpi=150,bbox_inches="tight"); plt.close(fig)
+
+
+def run(args):
+    train,test,features,target=load(args)
+    for d in (args.models_dir,args.metrics_dir,args.figures_dir): d.mkdir(parents=True,exist_ok=True)
+    metrics,predictions=fit_models(args,train,test,features,target)
+    metrics.to_csv(args.metrics_dir/"regression_metrics.csv",index=False)
+    predictions.to_csv(args.metrics_dir/"regression_predictions.csv",index=False)
+    actual_plot(predictions,metrics,args.figures_dir/"regression_actual_vs_predicted.png")
+    residual_plot(predictions,metrics,args.figures_dir/"regression_residuals.png")
+    residual_distribution(predictions,metrics,args.figures_dir/"regression_residual_distribution.png")
+    LOGGER.info("Best regression model by MAE: %s.",metrics.iloc[0].model)
+    LOGGER.info("Saved regression artifacts and 3 enhanced figures.")
+
+
+def main():
+    args=arguments(); logging_setup(args.log_file,args.debug); LOGGER.info("Starting supervised regression training.")
     try: run(args)
-    except (OSError, ValueError, json.JSONDecodeError, pd.errors.ParserError):
-        LOGGER.error("Regression training failed.", exc_info=True); return 1
+    except (OSError,ValueError,KeyError,json.JSONDecodeError,pd.errors.ParserError): LOGGER.error("Regression training failed.",exc_info=True); return 1
     LOGGER.info("Supervised regression training completed successfully."); return 0
 
-
-if __name__ == "__main__": sys.exit(main())
+if __name__=="__main__": sys.exit(main())

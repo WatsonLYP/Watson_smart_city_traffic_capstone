@@ -1,200 +1,147 @@
-"""Train and evaluate baseline and ensemble proxy-risk classifiers."""
+"""Train, evaluate, and visualise baseline and ensemble proxy-risk classifiers."""
 from __future__ import annotations
 
-import argparse
-import json
-import logging
-import sys
+import argparse,json,logging,sys
 from pathlib import Path
-
 import joblib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score, average_precision_score, balanced_accuracy_score,
-    confusion_matrix, f1_score, precision_recall_curve, precision_score,
-    recall_score, roc_auc_score, roc_curve,
-)
+from sklearn.metrics import (accuracy_score,average_precision_score,balanced_accuracy_score,
+    confusion_matrix,f1_score,precision_recall_curve,precision_score,recall_score,
+    roc_auc_score,roc_curve)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-LOGGER = logging.getLogger(__name__)
-RANDOM_STATE = 42
+LOGGER=logging.getLogger(__name__); RANDOM_STATE=42
+DISCLAIMER="Synthetic proxy outcome, not observed accident data | Evaluation: latest chronological 20% holdout"
 
 
-def repository_root() -> Path:
-    return Path(__file__).resolve().parents[3]
+def repository_root(): return Path(__file__).resolve().parents[3]
+def paths():
+    p=repository_root()/"part3_machine_learning"
+    return (p/"data/train_data.csv",p/"data/test_data.csv",p/"data/feature_manifest.json",
+            p/"models",p/"metrics",p/"figures",p/"logs/classification_training.log")
+def arguments():
+    vals=paths(); ap=argparse.ArgumentParser(description="Train Part 3 proxy-risk classifiers.")
+    for flag,default in zip(("--train","--test","--manifest","--models-dir","--metrics-dir","--figures-dir","--log-file"),vals): ap.add_argument(flag,type=Path,default=default)
+    ap.add_argument("--trees",type=int,default=300); ap.add_argument("--max-depth",type=int,default=16); ap.add_argument("--debug",action="store_true")
+    return ap.parse_args()
+def safe(path):
+    try:return path.resolve().relative_to(repository_root().resolve()).as_posix()
+    except ValueError:return path.name
+def logging_setup(path,debug):
+    path.parent.mkdir(parents=True,exist_ok=True); level=logging.DEBUG if debug else logging.INFO
+    fmt=logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
+    LOGGER.setLevel(level);LOGGER.handlers.clear();LOGGER.propagate=False
+    for h in (logging.StreamHandler(),logging.FileHandler(path,mode="w",encoding="utf-8")):h.setLevel(level);h.setFormatter(fmt);LOGGER.addHandler(h)
+def load(args):
+    train=pd.read_csv(args.train);test=pd.read_csv(args.test);manifest=json.loads(args.manifest.read_text(encoding="utf-8"))
+    f=manifest["common_predictors"];target=manifest["targets"]["classification"]
+    leaked=sorted(set(f)&{"traffic_volume","congestion_category","high_risk","is_low_visibility","is_severe_weather"})
+    if leaked:raise ValueError(f"Leakage-prone predictors: {leaked}")
+    for label,d in (("train",train),("test",test)):
+        missing=sorted(set(f+[target,"date_time"])-set(d.columns))
+        if missing:raise ValueError(f"{label} missing columns: {missing}")
+        if d[f+[target]].isna().any().any():raise ValueError(f"{label} has missing model values")
+    LOGGER.info("Loaded classification data: train=%d test=%d predictors=%d.",len(train),len(test),len(f));LOGGER.debug("Predictors: %s",f)
+    LOGGER.info("Training class counts: %s.",train[target].value_counts().sort_index().to_dict());LOGGER.info("Testing class counts: %s.",test[target].value_counts().sort_index().to_dict())
+    return train,test,f,target
+def models(args):
+    return {"logistic_regression":Pipeline([("scale",StandardScaler()),("model",LogisticRegression(class_weight="balanced",max_iter=2000,random_state=RANDOM_STATE))]),
+            "random_forest_classifier":RandomForestClassifier(n_estimators=args.trees,max_depth=args.max_depth,min_samples_leaf=2,class_weight="balanced",random_state=RANDOM_STATE,n_jobs=-1)}
+def fit(args,train,test,f,target):
+    rows=[];frames=[]
+    for name,m in models(args).items():
+        LOGGER.info("Training classification model: %s.",name);m.fit(train[f],train[target].astype(int))
+        pred=m.predict(test[f]);prob=m.predict_proba(test[f])[:,1];actual=test[target].astype(int)
+        row={"model":name,"accuracy":accuracy_score(actual,pred),"balanced_accuracy":balanced_accuracy_score(actual,pred),"precision":precision_score(actual,pred,zero_division=0),"recall":recall_score(actual,pred,zero_division=0),"f1":f1_score(actual,pred,zero_division=0),"roc_auc":roc_auc_score(actual,prob),"pr_auc":average_precision_score(actual,prob),"train_rows":len(train),"test_rows":len(test)}
+        rows.append(row);frames.append(pd.DataFrame({"date_time":test.date_time,"model":name,"actual":actual,"predicted":pred,"probability":prob}));joblib.dump(m,args.models_dir/f"{name}.joblib")
+        LOGGER.info("%s accuracy=%.4f precision=%.4f recall=%.4f F1=%.4f ROC_AUC=%.4f.",name,row["accuracy"],row["precision"],row["recall"],row["f1"],row["roc_auc"])
+    return pd.DataFrame(rows).sort_values(["f1","roc_auc"],ascending=False),pd.concat(frames,ignore_index=True)
+def finish(fig,output,top=.93):
+    fig.text(.5,.012,DISCLAIMER,ha="center",fontsize=9);fig.tight_layout(rect=(0,.04,1,top));fig.savefig(output,dpi=150,bbox_inches="tight");plt.close(fig)
+def roc_plot(d,output):
+    fig,ax=plt.subplots(figsize=(7,5.7))
+    for name,s in d.groupby("model",sort=False):
+        fpr,tpr,_=roc_curve(s.actual,s.probability);auc=roc_auc_score(s.actual,s.probability);ax.plot(fpr,tpr,label=f"{name.replace('_',' ').title()} (AUC={auc:.3f})")
+    ax.plot([0,1],[0,1],"--",label="Chance");ax.set(title="Proxy-Risk Classification ROC Curves",xlabel="False positive rate",ylabel="True positive rate");ax.legend();ax.grid(alpha=.2);finish(fig,output)
+def pr_plot(d,output):
+    fig,ax=plt.subplots(figsize=(7,5.7));baseline=float(d.drop_duplicates("date_time").actual.mean())
+    for name,s in d.groupby("model",sort=False):
+        p,r,_=precision_recall_curve(s.actual,s.probability);ap=average_precision_score(s.actual,s.probability);ax.plot(r,p,label=f"{name.replace('_',' ').title()} (AP={ap:.3f})")
+    ax.axhline(baseline,linestyle="--",color="gray",label=f"No-skill baseline ({baseline:.3f})");ax.set(title="Proxy-Risk Precision-Recall Curves",xlabel="Recall",ylabel="Precision",xlim=(0,1.02),ylim=(0,1.03));ax.legend();ax.grid(alpha=.2);finish(fig,output)
+def confusion_plot(d, output):
+    """Plot two matrices with equal panels and a dedicated shared colour bar."""
+    names = list(d.model.unique())
+    matrices = [
+        confusion_matrix(
+            d[d.model.eq(name)].actual,
+            d[d.model.eq(name)].predicted,
+            labels=[0, 1],
+        )
+        for name in names
+    ]
+    vmax = max(int(matrix.max()) for matrix in matrices)
+    norm = Normalize(0, vmax)
 
-
-def default_paths() -> tuple[Path, ...]:
-    root = repository_root(); part3 = root / "part3_machine_learning"
-    return (
-        part3 / "data" / "train_data.csv", part3 / "data" / "test_data.csv",
-        part3 / "data" / "feature_manifest.json", part3 / "models",
-        part3 / "metrics", part3 / "figures",
-        part3 / "logs" / "classification_training.log",
+    fig = plt.figure(figsize=(12.8, 6.1))
+    grid = fig.add_gridspec(
+        nrows=1,
+        ncols=3,
+        width_ratios=[1, 1, 0.045],
+        left=0.08,
+        right=0.92,
+        bottom=0.27,
+        top=0.82,
+        wspace=0.42,
     )
+    axes = [fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1])]
+    colourbar_axis = fig.add_subplot(grid[0, 2])
+    class_labels = ["Normal", "Proxy\nHigh Risk"]
 
+    image = None
+    for axis, name, matrix in zip(axes, names, matrices):
+        image = axis.imshow(matrix, cmap="Blues", norm=norm, aspect="equal")
+        threshold = vmax * 0.5
+        for (row, column), value in np.ndenumerate(matrix):
+            axis.text(
+                column,
+                row,
+                f"{value:,}",
+                ha="center",
+                va="center",
+                color="white" if value > threshold else "black",
+                fontsize=11,
+            )
+        axis.set_title(name.replace("_", " ").title(), pad=12)
+        axis.set_xlabel("Predicted class", labelpad=10)
+        axis.set_ylabel("Actual class")
+        axis.set_xticks([0, 1], labels=class_labels)
+        axis.set_yticks([0, 1], labels=class_labels)
+        axis.tick_params(axis="both", labelsize=10)
 
-def parse_arguments() -> argparse.Namespace:
-    train, test, manifest, models, metrics, figures, log = default_paths()
-    parser = argparse.ArgumentParser(description="Train Part 3 proxy-risk classifiers.")
-    parser.add_argument("--train", type=Path, default=train)
-    parser.add_argument("--test", type=Path, default=test)
-    parser.add_argument("--manifest", type=Path, default=manifest)
-    parser.add_argument("--models-dir", type=Path, default=models)
-    parser.add_argument("--metrics-dir", type=Path, default=metrics)
-    parser.add_argument("--figures-dir", type=Path, default=figures)
-    parser.add_argument("--log-file", type=Path, default=log)
-    parser.add_argument("--trees", type=int, default=300)
-    parser.add_argument("--max-depth", type=int, default=16)
-    parser.add_argument("--debug", action="store_true")
-    return parser.parse_args()
+    colourbar = fig.colorbar(image, cax=colourbar_axis)
+    colourbar.set_label("Observations", labelpad=10)
+    fig.suptitle("Proxy-Risk Confusion Matrices", y=0.94)
+    fig.text(0.5, 0.035, DISCLAIMER, ha="center", fontsize=9)
+    fig.savefig(output, dpi=150, bbox_inches="tight")
+    plt.close(fig)
 
-
-def safe_path(path: Path) -> str:
-    try: return path.resolve().relative_to(repository_root().resolve()).as_posix()
-    except ValueError: return path.name
-
-
-def configure_logging(path: Path, debug: bool) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    level = logging.DEBUG if debug else logging.INFO
-    formatter = logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
-    LOGGER.setLevel(level); LOGGER.handlers.clear(); LOGGER.propagate = False
-    for handler in (logging.StreamHandler(), logging.FileHandler(path, mode="w", encoding="utf-8")):
-        handler.setLevel(level); handler.setFormatter(formatter); LOGGER.addHandler(handler)
-
-
-def load_inputs(train_path: Path, test_path: Path, manifest_path: Path):
-    try:
-        train = pd.read_csv(train_path); test = pd.read_csv(test_path)
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, pd.errors.ParserError):
-        LOGGER.error("Unable to load classification inputs.", exc_info=True); raise
-    predictors = manifest.get("common_predictors", [])
-    target = manifest.get("targets", {}).get("classification")
-    if not predictors or target != "high_risk":
-        raise ValueError("Manifest does not define the expected classification target and predictors.")
-    forbidden = {"traffic_volume", "congestion_category", "high_risk", "is_low_visibility", "is_severe_weather"}
-    leaked = sorted(forbidden.intersection(predictors))
-    if leaked: raise ValueError(f"Classification predictors contain leakage-prone fields: {leaked}")
-    required = set(predictors + [target, "date_time"])
-    for name, frame in (("train", train), ("test", test)):
-        missing = sorted(required.difference(frame.columns))
-        if missing: raise ValueError(f"{name} data is missing columns: {missing}")
-        if frame[predictors + [target]].isna().any().any(): raise ValueError(f"{name} data contains missing values.")
-        values = set(frame[target].unique())
-        if not values.issubset({0, 1}): raise ValueError(f"{name} target is not binary: {values}")
-    if train[target].nunique() < 2: raise ValueError("Training data must contain both target classes.")
-    LOGGER.info("Loaded classification data: train=%d rows, test=%d rows, predictors=%d.", len(train), len(test), len(predictors))
-    LOGGER.info("Training class counts: %s.", train[target].value_counts().sort_index().to_dict())
-    LOGGER.info("Testing class counts: %s.", test[target].value_counts().sort_index().to_dict())
-    return train, test, predictors, target
-
-
-def build_models(trees: int, max_depth: int):
-    if trees <= 0 or max_depth <= 0: raise ValueError("--trees and --max-depth must be greater than zero.")
-    return {
-        "logistic_regression": Pipeline([
-            ("scale", StandardScaler()),
-            ("model", LogisticRegression(class_weight="balanced", max_iter=2000, random_state=RANDOM_STATE)),
-        ]),
-        "random_forest_classifier": RandomForestClassifier(
-            n_estimators=trees, max_depth=max_depth, min_samples_leaf=2,
-            class_weight="balanced", random_state=RANDOM_STATE, n_jobs=-1,
-        ),
-    }
-
-
-def evaluate(name, model, x_train, y_train, x_test, y_test):
-    LOGGER.info("Training classification model: %s.", name)
-    model.fit(x_train, y_train)
-    predicted = model.predict(x_test); probability = model.predict_proba(x_test)[:, 1]
-    row = {
-        "model": name,
-        "accuracy": float(accuracy_score(y_test, predicted)),
-        "balanced_accuracy": float(balanced_accuracy_score(y_test, predicted)),
-        "precision": float(precision_score(y_test, predicted, zero_division=0)),
-        "recall": float(recall_score(y_test, predicted, zero_division=0)),
-        "f1": float(f1_score(y_test, predicted, zero_division=0)),
-        "roc_auc": float(roc_auc_score(y_test, probability)) if y_test.nunique() == 2 else np.nan,
-        "pr_auc": float(average_precision_score(y_test, probability)) if y_test.nunique() == 2 else np.nan,
-        "train_rows": int(len(x_train)), "test_rows": int(len(x_test)),
-    }
-    if y_test.nunique() < 2: LOGGER.warning("Test data contains one class; ROC AUC and PR AUC are unavailable.")
-    LOGGER.info("%s metrics: accuracy=%.4f, precision=%.4f, recall=%.4f, F1=%.4f, ROC_AUC=%s.", name, row["accuracy"], row["precision"], row["recall"], row["f1"], f'{row["roc_auc"]:.4f}' if np.isfinite(row["roc_auc"]) else "NA")
-    return model, predicted, probability, row
-
-
-def save_roc(predictions: pd.DataFrame, output: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7, 5.5)); plotted = False
-    for name, subset in predictions.groupby("model", sort=False):
-        if subset["actual"].nunique() < 2: continue
-        fpr, tpr, _ = roc_curve(subset["actual"], subset["probability"])
-        auc = roc_auc_score(subset["actual"], subset["probability"])
-        ax.plot(fpr, tpr, label=f"{name.replace('_',' ').title()} (AUC={auc:.3f})"); plotted = True
-    ax.plot([0,1],[0,1],"--",label="Chance")
-    ax.set(title="Proxy-Risk Classification ROC Curves", xlabel="False positive rate", ylabel="True positive rate")
-    if plotted: ax.legend(); ax.grid(alpha=.2)
-    fig.tight_layout(); fig.savefig(output, dpi=150, bbox_inches="tight"); plt.close(fig)
-
-
-def save_pr(predictions: pd.DataFrame, output: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7, 5.5))
-    for name, subset in predictions.groupby("model", sort=False):
-        precision, recall, _ = precision_recall_curve(subset["actual"], subset["probability"])
-        ap = average_precision_score(subset["actual"], subset["probability"])
-        ax.plot(recall, precision, label=f"{name.replace('_',' ').title()} (AP={ap:.3f})")
-    ax.set(title="Proxy-Risk Precision-Recall Curves", xlabel="Recall", ylabel="Precision")
-    ax.legend(); ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(output, dpi=150, bbox_inches="tight"); plt.close(fig)
-
-
-def save_confusions(predictions: pd.DataFrame, output: Path) -> None:
-    models = predictions["model"].unique()
-    fig, axes = plt.subplots(1, len(models), figsize=(5.4*len(models), 4.7), squeeze=False)
-    for ax, name in zip(axes[0], models):
-        subset = predictions.loc[predictions["model"].eq(name)]
-        matrix = confusion_matrix(subset["actual"], subset["predicted"], labels=[0,1])
-        image = ax.imshow(matrix, cmap="Blues")
-        for (i,j), value in np.ndenumerate(matrix): ax.text(j, i, str(value), ha="center", va="center")
-        ax.set(title=name.replace("_"," ").title(), xlabel="Predicted", ylabel="Actual", xticks=[0,1], yticks=[0,1])
-        fig.colorbar(image, ax=ax, fraction=.046, pad=.04)
-    fig.suptitle("Proxy-Risk Confusion Matrices"); fig.tight_layout(); fig.savefig(output, dpi=150, bbox_inches="tight"); plt.close(fig)
-
-
-def run(args: argparse.Namespace) -> None:
-    train, test, predictors, target = load_inputs(args.train, args.test, args.manifest)
-    x_train, y_train = train[predictors], train[target].astype(int)
-    x_test, y_test = test[predictors], test[target].astype(int)
-    args.models_dir.mkdir(parents=True, exist_ok=True); args.metrics_dir.mkdir(parents=True, exist_ok=True); args.figures_dir.mkdir(parents=True, exist_ok=True)
-    rows, frames = [], []
-    for name, candidate in build_models(args.trees, args.max_depth).items():
-        model, pred, prob, row = evaluate(name, candidate, x_train, y_train, x_test, y_test)
-        path = args.models_dir / f"{name}.joblib"; joblib.dump(model, path); LOGGER.info("Saved model to %s.", safe_path(path))
-        rows.append(row); frames.append(pd.DataFrame({"date_time":test["date_time"],"model":name,"actual":y_test.to_numpy(),"predicted":pred,"probability":prob}))
-    metrics = pd.DataFrame(rows).sort_values(["f1","roc_auc"], ascending=False, na_position="last").reset_index(drop=True)
-    predictions = pd.concat(frames, ignore_index=True)
-    metrics.to_csv(args.metrics_dir/"classification_metrics.csv", index=False)
-    predictions.to_csv(args.metrics_dir/"classification_predictions.csv", index=False)
-    save_roc(predictions, args.figures_dir/"classification_roc_curve.png")
-    save_pr(predictions, args.figures_dir/"classification_precision_recall_curve.png")
-    save_confusions(predictions, args.figures_dir/"classification_confusion_matrices.png")
-    LOGGER.warning("high_risk is a synthetic proxy and not an observed accident outcome.")
-    LOGGER.info("Best classification model by F1: %s.", metrics.iloc[0]["model"])
-    LOGGER.info("Saved classification metrics, predictions, and 3 figures.")
-
-
-def main() -> int:
-    args=parse_arguments(); configure_logging(args.log_file,args.debug); LOGGER.info("Starting supervised classification training.")
-    try: run(args)
-    except (OSError,ValueError,json.JSONDecodeError,pd.errors.ParserError): LOGGER.error("Classification training failed.",exc_info=True); return 1
-    LOGGER.info("Supervised classification training completed successfully."); return 0
-
-
-if __name__ == "__main__": sys.exit(main())
+def run(args):
+    train,test,f,target=load(args)
+    for x in (args.models_dir,args.metrics_dir,args.figures_dir):x.mkdir(parents=True,exist_ok=True)
+    metrics,pred=fit(args,train,test,f,target);metrics.to_csv(args.metrics_dir/"classification_metrics.csv",index=False);pred.to_csv(args.metrics_dir/"classification_predictions.csv",index=False)
+    roc_plot(pred,args.figures_dir/"classification_roc_curve.png");pr_plot(pred,args.figures_dir/"classification_precision_recall_curve.png");confusion_plot(pred,args.figures_dir/"classification_confusion_matrices.png")
+    LOGGER.warning("high_risk is a synthetic proxy and not an observed accident outcome.");LOGGER.info("Best classification model by F1: %s.",metrics.iloc[0].model);LOGGER.info("Saved classification artifacts and 3 enhanced figures.")
+def main():
+    args=arguments();logging_setup(args.log_file,args.debug);LOGGER.info("Starting supervised classification training.")
+    try:run(args)
+    except (OSError,ValueError,KeyError,json.JSONDecodeError,pd.errors.ParserError):LOGGER.error("Classification training failed.",exc_info=True);return 1
+    LOGGER.info("Supervised classification training completed successfully.");return 0
+if __name__=="__main__":sys.exit(main())
