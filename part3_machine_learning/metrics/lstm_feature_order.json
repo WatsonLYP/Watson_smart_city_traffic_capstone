@@ -1,0 +1,19 @@
+{
+  "features": [
+    "traffic_volume",
+    "temp_celsius",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "is_weekend",
+    "is_holiday",
+    "is_low_visibility",
+    "is_severe_weather",
+    "has_precipitation"
+  ],
+  "lookback": 24
+}
