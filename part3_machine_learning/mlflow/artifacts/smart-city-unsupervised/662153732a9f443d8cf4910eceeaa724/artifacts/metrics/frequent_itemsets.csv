@@ -1,0 +1,603 @@
+support,itemsets
+0.25003080714725817,Congestion=High
+0.25000616142945165,Congestion=Low
+0.25000616142945165,Congestion=Medium
+0.24995686999383857,Congestion=Severe
+0.7142082563154651,DayType=Weekday
+0.2857917436845348,DayType=Weekend
+0.9703512014787431,Holiday=No
+0.9486383240911892,Precipitation=No
+0.05136167590881084,Precipitation=Yes
+0.8885767097966728,SevereWeather=No
+0.11142329020332717,SevereWeather=Yes
+0.2108441158348737,Time=Evening
+0.12453481207640173,Time=EveningPeak
+0.24884781269254466,Time=Midday
+0.16470733210104743,Time=MorningPeak
+0.2510659272951325,Time=Overnight
+0.16603820086260013,Visibility=Low
+0.8339617991373999,Visibility=Normal
+0.14925446703635242,Congestion=High + DayType=Weekday
+0.10077634011090573,Congestion=High + DayType=Weekend
+0.24416512630930376,Congestion=High + Holiday=No
+0.2373875539125077,Congestion=High + Precipitation=No
+0.2240788662969809,Congestion=High + SevereWeather=No
+0.05799137399876771,Congestion=High + Time=EveningPeak
+0.1449414664202095,Congestion=High + Time=Midday
+0.03435613062230437,Congestion=High + Visibility=Low
+0.21567467652495378,Congestion=High + Visibility=Normal
+0.16828096118299446,Congestion=Low + DayType=Weekday
+0.08172520024645717,Congestion=Low + DayType=Weekend
+0.24088724584103513,Congestion=Low + Holiday=No
+0.23709180529882934,Congestion=Low + Precipitation=No
+0.21572396796056686,Congestion=Low + SevereWeather=No
+0.03428219346888478,Congestion=Low + SevereWeather=Yes
+0.21422057917436846,Congestion=Low + Time=Overnight
+0.0525939617991374,Congestion=Low + Visibility=Low
+0.19741219963031423,Congestion=Low + Visibility=Normal
+0.15546518792359829,Congestion=Medium + DayType=Weekday
+0.09454097350585336,Congestion=Medium + DayType=Weekend
+0.23829944547134935,Congestion=Medium + Holiday=No
+0.2379297597042514,Congestion=Medium + Precipitation=No
+0.22089956869993838,Congestion=Medium + SevereWeather=No
+0.16290819470117068,Congestion=Medium + Time=Evening
+0.033518176216882314,Congestion=Medium + Time=MorningPeak
+0.036820702402957484,Congestion=Medium + Time=Overnight
+0.040147874306839186,Congestion=Medium + Visibility=Low
+0.20985828712261245,Congestion=Medium + Visibility=Normal
+0.24120764017252003,Congestion=Severe + DayType=Weekday
+0.24699938385705483,Congestion=Severe + Holiday=No
+0.23622920517560073,Congestion=Severe + Precipitation=No
+0.2278743068391867,Congestion=Severe + SevereWeather=No
+0.06067775723967961,Congestion=Severe + Time=EveningPeak
+0.09254467036352433,Congestion=Severe + Time=Midday
+0.09673444239063463,Congestion=Severe + Time=MorningPeak
+0.038940234134319164,Congestion=Severe + Visibility=Low
+0.2110166358595194,Congestion=Severe + Visibility=Normal
+0.6845594577942082,DayType=Weekday + Holiday=No
+0.6757609365372766,DayType=Weekday + Precipitation=No
+0.03844731977818854,DayType=Weekday + Precipitation=Yes
+0.6330991990141713,DayType=Weekday + SevereWeather=No
+0.0811090573012939,DayType=Weekday + SevereWeather=Yes
+0.15090573012939001,DayType=Weekday + Time=Evening
+0.08899568699938386,DayType=Weekday + Time=EveningPeak
+0.1775723967960567,DayType=Weekday + Time=Midday
+0.11746149106592729,DayType=Weekday + Time=MorningPeak
+0.17927295132470733,DayType=Weekday + Time=Overnight
+0.12004929143561306,DayType=Weekday + Visibility=Low
+0.5941589648798521,DayType=Weekday + Visibility=Normal
+0.2857917436845348,DayType=Weekend + Holiday=No
+0.2728773875539125,DayType=Weekend + Precipitation=No
+0.2554775107825015,DayType=Weekend + SevereWeather=No
+0.03031423290203327,DayType=Weekend + SevereWeather=Yes
+0.059938385705483675,DayType=Weekend + Time=Evening
+0.03553912507701787,DayType=Weekend + Time=EveningPeak
+0.07127541589648799,DayType=Weekend + Time=Midday
+0.04724584103512015,DayType=Weekend + Time=MorningPeak
+0.07179297597042514,DayType=Weekend + Time=Overnight
+0.04598890942698706,DayType=Weekend + Visibility=Low
+0.23980283425754775,DayType=Weekend + Visibility=Normal
+0.9201232285890326,Holiday=No + Precipitation=No
+0.05022797288971041,Holiday=No + Precipitation=Yes
+0.8631916204559458,Holiday=No + SevereWeather=No
+0.1071595810227973,Holiday=No + SevereWeather=Yes
+0.2046826863832409,Holiday=No + Time=Evening
+0.1208626001232286,Holiday=No + Time=EveningPeak
+0.24147874306839187,Holiday=No + Time=Midday
+0.1597781885397412,Holiday=No + Time=MorningPeak
+0.2435489833641405,Holiday=No + Time=Overnight
+0.16098582871226125,Holiday=No + Visibility=Low
+0.8093653727664818,Holiday=No + Visibility=Normal
+0.8482316697473814,Precipitation=No + SevereWeather=No
+0.10040665434380776,Precipitation=No + SevereWeather=Yes
+0.2010351201478743,Precipitation=No + Time=Evening
+0.11783117683302526,Precipitation=No + Time=EveningPeak
+0.23573629081947012,Precipitation=No + Time=Midday
+0.15576093653727666,Precipitation=No + Time=MorningPeak
+0.23827479975354282,Precipitation=No + Time=Overnight
+0.14866296980899568,Precipitation=No + Visibility=Low
+0.7999753542821935,Precipitation=No + Visibility=Normal
+0.04034504004929144,Precipitation=Yes + SevereWeather=No
+0.03398644485520641,Precipitation=Yes + Visibility=Normal
+0.19070856438693776,SevereWeather=No + Time=Evening
+0.1134195933456562,SevereWeather=No + Time=EveningPeak
+0.22543438077634012,SevereWeather=No + Time=Midday
+0.14171287738755392,SevereWeather=No + Time=MorningPeak
+0.21730129390018485,SevereWeather=No + Time=Overnight
+0.10351201478743069,SevereWeather=No + Visibility=Low
+0.7850646950092421,SevereWeather=No + Visibility=Normal
+0.033764633394947625,SevereWeather=Yes + Time=Overnight
+0.06252618607516944,SevereWeather=Yes + Visibility=Low
+0.04889710412815773,SevereWeather=Yes + Visibility=Normal
+0.18484288354898337,Time=Evening + Visibility=Normal
+0.11125077017868146,Time=EveningPeak + Visibility=Normal
+0.03359211337030191,Time=Midday + Visibility=Low
+0.21525569932224276,Time=Midday + Visibility=Normal
+0.040320394331484904,Time=MorningPeak + Visibility=Low
+0.12438693776956254,Time=MorningPeak + Visibility=Normal
+0.05284041897720271,Time=Overnight + Visibility=Low
+0.19822550831792976,Time=Overnight + Visibility=Normal
+0.14338878619839804,Congestion=High + DayType=Weekday + Holiday=No
+0.14117067159581023,Congestion=High + DayType=Weekday + Precipitation=No
+0.1301540357362908,Congestion=High + DayType=Weekday + SevereWeather=No
+0.08751694393099199,Congestion=High + DayType=Weekday + Time=Midday
+0.12552064078866296,Congestion=High + DayType=Weekday + Visibility=Normal
+0.10077634011090573,Congestion=High + DayType=Weekend + Holiday=No
+0.09621688231669748,Congestion=High + DayType=Weekend + Precipitation=No
+0.09392483056069008,Congestion=High + DayType=Weekend + SevereWeather=No
+0.0574245224892175,Congestion=High + DayType=Weekend + Time=Midday
+0.09015403573629081,Congestion=High + DayType=Weekend + Visibility=Normal
+0.23181762168823167,Congestion=High + Holiday=No + Precipitation=No
+0.21919901417128773,Congestion=High + Holiday=No + SevereWeather=No
+0.056487985212569314,Congestion=High + Holiday=No + Time=EveningPeak
+0.14151571164510166,Congestion=High + Holiday=No + Time=Midday
+0.03312384473197782,Congestion=High + Holiday=No + Visibility=Low
+0.21104128157732593,Congestion=High + Holiday=No + Visibility=Normal
+0.2139248305606901,Congestion=High + Precipitation=No + SevereWeather=No
+0.05459026494146642,Congestion=High + Precipitation=No + Time=EveningPeak
+0.1372766481823783,Congestion=High + Precipitation=No + Time=Midday
+0.030437461491065926,Congestion=High + Precipitation=No + Visibility=Low
+0.20695009242144177,Congestion=High + Precipitation=No + Visibility=Normal
+0.052520024645717804,Congestion=High + SevereWeather=No + Time=EveningPeak
+0.13003080714725818,Congestion=High + SevereWeather=No + Time=Midday
+0.20271102895871843,Congestion=High + SevereWeather=No + Visibility=Normal
+0.052002464571780656,Congestion=High + Time=EveningPeak + Visibility=Normal
+0.12357362908194701,Congestion=High + Time=Midday + Visibility=Normal
+0.15916204559457794,Congestion=Low + DayType=Weekday + Holiday=No
+0.15926062846580408,Congestion=Low + DayType=Weekday + Precipitation=No
+0.14585335797905113,Congestion=Low + DayType=Weekday + SevereWeather=No
+0.14987060998151572,Congestion=Low + DayType=Weekday + Time=Overnight
+0.03475046210720887,Congestion=Low + DayType=Weekday + Visibility=Low
+0.13353049907578557,Congestion=Low + DayType=Weekday + Visibility=Normal
+0.08172520024645717,Congestion=Low + DayType=Weekend + Holiday=No
+0.07783117683302526,Congestion=Low + DayType=Weekend + Precipitation=No
+0.06987060998151572,Congestion=Low + DayType=Weekend + SevereWeather=No
+0.06434996919285274,Congestion=Low + DayType=Weekend + Time=Overnight
+0.06388170055452864,Congestion=Low + DayType=Weekend + Visibility=Normal
+0.2284411583487369,Congestion=Low + Holiday=No + Precipitation=No
+0.20793592113370302,Congestion=Low + Holiday=No + SevereWeather=No
+0.0329513247073321,Congestion=Low + Holiday=No + SevereWeather=Yes
+0.20749229821318546,Congestion=Low + Holiday=No + Time=Overnight
+0.050967344423906345,Congestion=Low + Holiday=No + Visibility=Low
+0.18991990141712878,Congestion=Low + Holiday=No + Visibility=Normal
+0.20616142945163277,Congestion=Low + Precipitation=No + SevereWeather=No
+0.03093037584719655,Congestion=Low + Precipitation=No + SevereWeather=Yes
+0.2032285890326556,Congestion=Low + Precipitation=No + Time=Overnight
+0.047541589648798524,Congestion=Low + Precipitation=No + Visibility=Low
+0.1895502156500308,Congestion=Low + Precipitation=No + Visibility=Normal
+0.18523721503388788,Congestion=Low + SevereWeather=No + Time=Overnight
+0.03127541589648798,Congestion=Low + SevereWeather=No + Visibility=Low
+0.18444855206407887,Congestion=Low + SevereWeather=No + Visibility=Normal
+0.0444362292051756,Congestion=Low + Time=Overnight + Visibility=Low
+0.16978434996919287,Congestion=Low + Time=Overnight + Visibility=Normal
+0.143758471965496,Congestion=Medium + DayType=Weekday + Holiday=No
+0.1474799753542822,Congestion=Medium + DayType=Weekday + Precipitation=No
+0.13754775107825015,Congestion=Medium + DayType=Weekday + SevereWeather=No
+0.11650030807147257,Congestion=Medium + DayType=Weekday + Time=Evening
+0.1318052988293284,Congestion=Medium + DayType=Weekday + Visibility=Normal
+0.09454097350585336,Congestion=Medium + DayType=Weekend + Holiday=No
+0.0904497843499692,Congestion=Medium + DayType=Weekend + Precipitation=No
+0.08335181762168824,Congestion=Medium + DayType=Weekend + SevereWeather=No
+0.04640788662969809,Congestion=Medium + DayType=Weekend + Time=Evening
+0.030363524337646334,Congestion=Medium + DayType=Weekend + Time=MorningPeak
+0.07805298829328404,Congestion=Medium + DayType=Weekend + Visibility=Normal
+0.22659272951324708,Congestion=Medium + Holiday=No + Precipitation=No
+0.21109057301293901,Congestion=Medium + Holiday=No + SevereWeather=No
+0.1578558225508318,Congestion=Medium + Holiday=No + Time=Evening
+0.03201478743068392,Congestion=Medium + Holiday=No + Time=MorningPeak
+0.03603203943314849,Congestion=Medium + Holiday=No + Time=Overnight
+0.0381762168823167,Congestion=Medium + Holiday=No + Visibility=Low
+0.20012322858903264,Congestion=Medium + Holiday=No + Visibility=Normal
+0.21175600739371533,Congestion=Medium + Precipitation=No + SevereWeather=No
+0.15482439926062846,Congestion=Medium + Precipitation=No + Time=Evening
+0.03189155884165126,Congestion=Medium + Precipitation=No + Time=MorningPeak
+0.035021565003080714,Congestion=Medium + Precipitation=No + Time=Overnight
+0.036401725200246454,Congestion=Medium + Precipitation=No + Visibility=Low
+0.20152803450400492,Congestion=Medium + Precipitation=No + Visibility=Normal
+0.1470117067159581,Congestion=Medium + SevereWeather=No + Time=Evening
+0.03203943314849045,Congestion=Medium + SevereWeather=No + Time=Overnight
+0.1971657424522489,Congestion=Medium + SevereWeather=No + Visibility=Normal
+0.142969808995687,Congestion=Medium + Time=Evening + Visibility=Normal
+0.2382501540357363,Congestion=Severe + DayType=Weekday + Holiday=No
+0.22784966112138016,Congestion=Severe + DayType=Weekday + Precipitation=No
+0.21954405422057918,Congestion=Severe + DayType=Weekday + SevereWeather=No
+0.05870609981515711,Congestion=Severe + DayType=Weekday + Time=EveningPeak
+0.08576709796672828,Congestion=Severe + DayType=Weekday + Time=Midday
+0.09673444239063463,Congestion=Severe + DayType=Weekday + Time=MorningPeak
+0.037905113986444854,Congestion=Severe + DayType=Weekday + Visibility=Low
+0.20330252618607517,Congestion=Severe + DayType=Weekday + Visibility=Normal
+0.233271719038817,Congestion=Severe + Holiday=No + Precipitation=No
+0.224966112138016,Congestion=Severe + Holiday=No + SevereWeather=No
+0.05991373998767714,Congestion=Severe + Holiday=No + Time=EveningPeak
+0.09155884165126309,Congestion=Severe + Holiday=No + Time=Midday
+0.0955268022181146,Congestion=Severe + Holiday=No + Time=MorningPeak
+0.03871842267406038,Congestion=Severe + Holiday=No + Visibility=Low
+0.20828096118299447,Congestion=Severe + Holiday=No + Visibility=Normal
+0.21638940234134318,Congestion=Severe + Precipitation=No + SevereWeather=No
+0.05754775107825015,Congestion=Severe + Precipitation=No + Time=EveningPeak
+0.08764017252002465,Congestion=Severe + Precipitation=No + Time=Midday
+0.09104128157732594,Congestion=Severe + Precipitation=No + Time=MorningPeak
+0.03428219346888478,Congestion=Severe + Precipitation=No + Visibility=Low
+0.20194701170671595,Congestion=Severe + Precipitation=No + Visibility=Normal
+0.05661121380160197,Congestion=Severe + SevereWeather=No + Time=EveningPeak
+0.08645717806531115,Congestion=Severe + SevereWeather=No + Time=Midday
+0.08480591497227356,Congestion=Severe + SevereWeather=No + Time=MorningPeak
+0.20073937153419594,Congestion=Severe + SevereWeather=No + Visibility=Normal
+0.05498459642637092,Congestion=Severe + Time=EveningPeak + Visibility=Normal
+0.08310536044362292,Congestion=Severe + Time=Midday + Visibility=Normal
+0.07292667898952557,Congestion=Severe + Time=MorningPeak + Visibility=Normal
+0.6472458410351202,DayType=Weekday + Holiday=No + Precipitation=No
+0.037313616759088106,DayType=Weekday + Holiday=No + Precipitation=Yes
+0.6077141096734442,DayType=Weekday + Holiday=No + SevereWeather=No
+0.07684534812076402,DayType=Weekday + Holiday=No + SevereWeather=Yes
+0.14474430067775723,DayType=Weekday + Holiday=No + Time=Evening
+0.08532347504621073,DayType=Weekday + Holiday=No + Time=EveningPeak
+0.1702033271719039,DayType=Weekday + Holiday=No + Time=Midday
+0.11253234750462107,DayType=Weekday + Holiday=No + Time=MorningPeak
+0.17175600739371535,DayType=Weekday + Holiday=No + Time=Overnight
+0.11499691928527418,DayType=Weekday + Holiday=No + Visibility=Low
+0.5695625385089341,DayType=Weekday + Holiday=No + Visibility=Normal
+0.6023906346272335,DayType=Weekday + Precipitation=No + SevereWeather=No
+0.07337030191004312,DayType=Weekday + Precipitation=No + SevereWeather=Yes
+0.1435120147874307,DayType=Weekday + Precipitation=No + Time=Evening
+0.0840418977202711,DayType=Weekday + Precipitation=No + Time=EveningPeak
+0.16778804682686382,DayType=Weekday + Precipitation=No + Time=Midday
+0.1107332101047443,DayType=Weekday + Precipitation=No + Time=MorningPeak
+0.16968576709796673,DayType=Weekday + Precipitation=No + Time=Overnight
+0.10666666666666667,DayType=Weekday + Precipitation=No + Visibility=Low
+0.56909426987061,DayType=Weekday + Precipitation=No + Visibility=Normal
+0.03070856438693777,DayType=Weekday + Precipitation=Yes + SevereWeather=No
+0.13614294516327788,DayType=Weekday + SevereWeather=No + Time=Evening
+0.08083795440542206,DayType=Weekday + SevereWeather=No + Time=EveningPeak
+0.15997535428219348,DayType=Weekday + SevereWeather=No + Time=Midday
+0.10109673444239063,DayType=Weekday + SevereWeather=No + Time=MorningPeak
+0.15504621072088726,DayType=Weekday + SevereWeather=No + Time=Overnight
+0.074849044978435,DayType=Weekday + SevereWeather=No + Visibility=Low
+0.5582501540357363,DayType=Weekday + SevereWeather=No + Visibility=Normal
+0.045200246457178066,DayType=Weekday + SevereWeather=Yes + Visibility=Low
+0.03590881084411583,DayType=Weekday + SevereWeather=Yes + Visibility=Normal
+0.13205175600739372,DayType=Weekday + Time=Evening + Visibility=Normal
+0.07963031423290204,DayType=Weekday + Time=EveningPeak + Visibility=Normal
+0.15314849044978435,DayType=Weekday + Time=Midday + Visibility=Normal
+0.08818237831176833,DayType=Weekday + Time=MorningPeak + Visibility=Normal
+0.03812692544670364,DayType=Weekday + Time=Overnight + Visibility=Low
+0.1411460258780037,DayType=Weekday + Time=Overnight + Visibility=Normal
+0.2728773875539125,DayType=Weekend + Holiday=No + Precipitation=No
+0.2554775107825015,DayType=Weekend + Holiday=No + SevereWeather=No
+0.03031423290203327,DayType=Weekend + Holiday=No + SevereWeather=Yes
+0.059938385705483675,DayType=Weekend + Holiday=No + Time=Evening
+0.03553912507701787,DayType=Weekend + Holiday=No + Time=EveningPeak
+0.07127541589648799,DayType=Weekend + Holiday=No + Time=Midday
+0.04724584103512015,DayType=Weekend + Holiday=No + Time=MorningPeak
+0.07179297597042514,DayType=Weekend + Holiday=No + Time=Overnight
+0.04598890942698706,DayType=Weekend + Holiday=No + Visibility=Low
+0.23980283425754775,DayType=Weekend + Holiday=No + Visibility=Normal
+0.24584103512014788,DayType=Weekend + Precipitation=No + SevereWeather=No
+0.057523105360443624,DayType=Weekend + Precipitation=No + Time=Evening
+0.03378927911275416,DayType=Weekend + Precipitation=No + Time=EveningPeak
+0.06794824399260628,DayType=Weekend + Precipitation=No + Time=Midday
+0.04502772643253235,DayType=Weekend + Precipitation=No + Time=MorningPeak
+0.06858903265557609,DayType=Weekend + Precipitation=No + Time=Overnight
+0.04199630314232902,DayType=Weekend + Precipitation=No + Visibility=Low
+0.23088108441158348,DayType=Weekend + Precipitation=No + Visibility=Normal
+0.05456561922365989,DayType=Weekend + SevereWeather=No + Time=Evening
+0.03258163894023414,DayType=Weekend + SevereWeather=No + Time=EveningPeak
+0.06545902649414664,DayType=Weekend + SevereWeather=No + Time=Midday
+0.040616142945163275,DayType=Weekend + SevereWeather=No + Time=MorningPeak
+0.0622550831792976,DayType=Weekend + SevereWeather=No + Time=Overnight
+0.22681454097350584,DayType=Weekend + SevereWeather=No + Visibility=Normal
+0.05279112754158965,DayType=Weekend + Time=Evening + Visibility=Normal
+0.03162045594577942,DayType=Weekend + Time=EveningPeak + Visibility=Normal
+0.06210720887245841,DayType=Weekend + Time=Midday + Visibility=Normal
+0.03620455945779421,DayType=Weekend + Time=MorningPeak + Visibility=Normal
+0.05707948243992606,DayType=Weekend + Time=Overnight + Visibility=Normal
+0.823758471965496,Holiday=No + Precipitation=No + SevereWeather=No
+0.09636475662353666,Holiday=No + Precipitation=No + SevereWeather=Yes
+0.19514479359211337,Holiday=No + Precipitation=No + Time=Evening
+0.11425754775107826,Holiday=No + Precipitation=No + Time=EveningPeak
+0.22863832409118914,Holiday=No + Precipitation=No + Time=Midday
+0.15097966728280962,Holiday=No + Precipitation=No + Time=MorningPeak
+0.23110289587184227,Holiday=No + Precipitation=No + Time=Overnight
+0.14402957486136783,Holiday=No + Precipitation=No + Visibility=Low
+0.7760936537276648,Holiday=No + Precipitation=No + Visibility=Normal
+0.039433148490449786,Holiday=No + Precipitation=Yes + SevereWeather=No
+0.033271719038817,Holiday=No + Precipitation=Yes + Visibility=Normal
+0.18560690080098582,Holiday=No + SevereWeather=No + Time=Evening
+0.11031423290203327,Holiday=No + SevereWeather=No + Time=EveningPeak
+0.21914972273567468,Holiday=No + SevereWeather=No + Time=Midday
+0.13739987677141097,Holiday=No + SevereWeather=No + Time=MorningPeak
+0.21072088724584104,Holiday=No + SevereWeather=No + Time=Overnight
+0.10057917436845348,Holiday=No + SevereWeather=No + Visibility=Low
+0.7626124460874923,Holiday=No + SevereWeather=No + Visibility=Normal
+0.03282809611829945,Holiday=No + SevereWeather=Yes + Time=Overnight
+0.060406654343807764,Holiday=No + SevereWeather=Yes + Visibility=Low
+0.046752926678989525,Holiday=No + SevereWeather=Yes + Visibility=Normal
+0.1796426370918053,Holiday=No + Time=Evening + Visibility=Normal
+0.10804682686383241,Holiday=No + Time=EveningPeak + Visibility=Normal
+0.03218730745532963,Holiday=No + Time=Midday + Visibility=Low
+0.20929143561306224,Holiday=No + Time=Midday + Visibility=Normal
+0.03930991990141713,Holiday=No + Time=MorningPeak + Visibility=Low
+0.12046826863832409,Holiday=No + Time=MorningPeak + Visibility=Normal
+0.051632778804682686,Holiday=No + Time=Overnight + Visibility=Low
+0.1919162045594578,Holiday=No + Time=Overnight + Visibility=Normal
+0.18287122612446088,Precipitation=No + SevereWeather=No + Time=Evening
+0.1078743068391867,Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.21461491065927296,Precipitation=No + SevereWeather=No + Time=Midday
+0.13518176216882316,Precipitation=No + SevereWeather=No + Time=MorningPeak
+0.2076894639556377,Precipitation=No + SevereWeather=No + Time=Overnight
+0.0932347504621072,Precipitation=No + SevereWeather=No + Visibility=Low
+0.7549969192852742,Precipitation=No + SevereWeather=No + Visibility=Normal
+0.030585335797905115,Precipitation=No + SevereWeather=Yes + Time=Overnight
+0.05542821934688848,Precipitation=No + SevereWeather=Yes + Visibility=Low
+0.04497843499691929,Precipitation=No + SevereWeather=Yes + Visibility=Normal
+0.1777449168207024,Precipitation=No + Time=Evening + Visibility=Normal
+0.10632162661737524,Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.20606284658040666,Precipitation=No + Time=Midday + Visibility=Normal
+0.036105976586568084,Precipitation=No + Time=MorningPeak + Visibility=Low
+0.11965495995070856,Precipitation=No + Time=MorningPeak + Visibility=Normal
+0.048083795440542206,Precipitation=No + Time=Overnight + Visibility=Low
+0.19019100431300062,Precipitation=No + Time=Overnight + Visibility=Normal
+0.03006777572396796,Precipitation=Yes + SevereWeather=No + Visibility=Normal
+0.17500924214417746,SevereWeather=No + Time=Evening + Visibility=Normal
+0.10516327788046827,SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.20342575477510783,SevereWeather=No + Time=Midday + Visibility=Normal
+0.11642637091805298,SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.03226124460874923,SevereWeather=No + Time=Overnight + Visibility=Low
+0.1850400492914356,SevereWeather=No + Time=Overnight + Visibility=Normal
+0.1356007393715342,Congestion=High + DayType=Weekday + Holiday=No + Precipitation=No
+0.12527418361059767,Congestion=High + DayType=Weekday + Holiday=No + SevereWeather=No
+0.08409118915588416,Congestion=High + DayType=Weekday + Holiday=No + Time=Midday
+0.12088724584103512,Congestion=High + DayType=Weekday + Holiday=No + Visibility=Normal
+0.12389402341343192,Congestion=High + DayType=Weekday + Precipitation=No + SevereWeather=No
+0.08248921749845964,Congestion=High + DayType=Weekday + Precipitation=No + Time=Midday
+0.12044362292051757,Congestion=High + DayType=Weekday + Precipitation=No + Visibility=Normal
+0.0765988909426987,Congestion=High + DayType=Weekday + SevereWeather=No + Time=Midday
+0.11652495378927911,Congestion=High + DayType=Weekday + SevereWeather=No + Visibility=Normal
+0.07277880468268638,Congestion=High + DayType=Weekday + Time=Midday + Visibility=Normal
+0.09621688231669748,Congestion=High + DayType=Weekend + Holiday=No + Precipitation=No
+0.09392483056069008,Congestion=High + DayType=Weekend + Holiday=No + SevereWeather=No
+0.0574245224892175,Congestion=High + DayType=Weekend + Holiday=No + Time=Midday
+0.09015403573629081,Congestion=High + DayType=Weekend + Holiday=No + Visibility=Normal
+0.09003080714725817,Congestion=High + DayType=Weekend + Precipitation=No + SevereWeather=No
+0.05478743068391867,Congestion=High + DayType=Weekend + Precipitation=No + Time=Midday
+0.08650646950092422,Congestion=High + DayType=Weekend + Precipitation=No + Visibility=Normal
+0.053431916204559456,Congestion=High + DayType=Weekend + SevereWeather=No + Time=Midday
+0.08618607516943931,Congestion=High + DayType=Weekend + SevereWeather=No + Visibility=Normal
+0.05079482439926063,Congestion=High + DayType=Weekend + Time=Midday + Visibility=Normal
+0.20931608133086876,Congestion=High + Holiday=No + Precipitation=No + SevereWeather=No
+0.053185459026494145,Congestion=High + Holiday=No + Precipitation=No + Time=EveningPeak
+0.13404805914972273,Congestion=High + Holiday=No + Precipitation=No + Time=Midday
+0.20258780036968577,Congestion=High + Holiday=No + Precipitation=No + Visibility=Normal
+0.051337030191004315,Congestion=High + Holiday=No + SevereWeather=No + Time=EveningPeak
+0.1271226124460875,Congestion=High + Holiday=No + SevereWeather=No + Time=Midday
+0.19859519408502774,Congestion=High + Holiday=No + SevereWeather=No + Visibility=Normal
+0.05074553296364757,Congestion=High + Holiday=No + Time=EveningPeak + Visibility=Normal
+0.12088724584103512,Congestion=High + Holiday=No + Time=Midday + Visibility=Normal
+0.049833641404805916,Congestion=High + Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.12377079482439926,Congestion=High + Precipitation=No + SevereWeather=No + Time=Midday
+0.19482439926062847,Congestion=High + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.04948860135551448,Congestion=High + Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.11829944547134935,Congestion=High + Precipitation=No + Time=Midday + Visibility=Normal
+0.048749229821318546,Congestion=High + SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.11625385089340727,Congestion=High + SevereWeather=No + Time=Midday + Visibility=Normal
+0.15060998151571164,Congestion=Low + DayType=Weekday + Holiday=No + Precipitation=No
+0.13806531115218731,Congestion=Low + DayType=Weekday + Holiday=No + SevereWeather=No
+0.14314232902033272,Congestion=Low + DayType=Weekday + Holiday=No + Time=Overnight
+0.03312384473197782,Congestion=Low + DayType=Weekday + Holiday=No + Visibility=Low
+0.12603820086260012,Congestion=Low + DayType=Weekday + Holiday=No + Visibility=Normal
+0.13887861983980285,Congestion=Low + DayType=Weekday + Precipitation=No + SevereWeather=No
+0.14181146025878003,Congestion=Low + DayType=Weekday + Precipitation=No + Time=Overnight
+0.031423290203327174,Congestion=Low + DayType=Weekday + Precipitation=No + Visibility=Low
+0.1278373382624769,Congestion=Low + DayType=Weekday + Precipitation=No + Visibility=Normal
+0.12995686999383857,Congestion=Low + DayType=Weekday + SevereWeather=No + Time=Overnight
+0.12470733210104744,Congestion=Low + DayType=Weekday + SevereWeather=No + Visibility=Normal
+0.030881084411583486,Congestion=Low + DayType=Weekday + Time=Overnight + Visibility=Low
+0.11898952556993223,Congestion=Low + DayType=Weekday + Time=Overnight + Visibility=Normal
+0.07783117683302526,Congestion=Low + DayType=Weekend + Holiday=No + Precipitation=No
+0.06987060998151572,Congestion=Low + DayType=Weekend + Holiday=No + SevereWeather=No
+0.06434996919285274,Congestion=Low + DayType=Weekend + Holiday=No + Time=Overnight
+0.06388170055452864,Congestion=Low + DayType=Weekend + Holiday=No + Visibility=Normal
+0.06728280961182995,Congestion=Low + DayType=Weekend + Precipitation=No + SevereWeather=No
+0.06141712877387554,Congestion=Low + DayType=Weekend + Precipitation=No + Time=Overnight
+0.06171287738755391,Congestion=Low + DayType=Weekend + Precipitation=No + Visibility=Normal
+0.05528034504004929,Congestion=Low + DayType=Weekend + SevereWeather=No + Time=Overnight
+0.059741219963031424,Congestion=Low + DayType=Weekend + SevereWeather=No + Visibility=Normal
+0.05079482439926063,Congestion=Low + DayType=Weekend + Time=Overnight + Visibility=Normal
+0.19866913123844732,Congestion=Low + Holiday=No + Precipitation=No + SevereWeather=No
+0.196845348120764,Congestion=Low + Holiday=No + Precipitation=No + Time=Overnight
+0.04616142945163278,Congestion=Low + Holiday=No + Precipitation=No + Visibility=Low
+0.18227972889710412,Congestion=Low + Holiday=No + Precipitation=No + Visibility=Normal
+0.17934688847812694,Congestion=Low + Holiday=No + SevereWeather=No + Time=Overnight
+0.03028958718422674,Congestion=Low + Holiday=No + SevereWeather=No + Visibility=Low
+0.17764633394947626,Congestion=Low + Holiday=No + SevereWeather=No + Visibility=Normal
+0.0433271719038817,Congestion=Low + Holiday=No + Time=Overnight + Visibility=Low
+0.16416512630930377,Congestion=Low + Holiday=No + Time=Overnight + Visibility=Normal
+0.17705483672211952,Congestion=Low + Precipitation=No + SevereWeather=No + Time=Overnight
+0.177818853974122,Congestion=Low + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.040369685767097964,Congestion=Low + Precipitation=No + Time=Overnight + Visibility=Low
+0.1628589032655576,Congestion=Low + Precipitation=No + Time=Overnight + Visibility=Normal
+0.15852125693160812,Congestion=Low + SevereWeather=No + Time=Overnight + Visibility=Normal
+0.13614294516327788,Congestion=Medium + DayType=Weekday + Holiday=No + Precipitation=No
+0.12773875539125076,Congestion=Medium + DayType=Weekday + Holiday=No + SevereWeather=No
+0.11144793592113371,Congestion=Medium + DayType=Weekday + Holiday=No + Time=Evening
+0.12207024029574862,Congestion=Medium + DayType=Weekday + Holiday=No + Visibility=Normal
+0.13118915588416513,Congestion=Medium + DayType=Weekday + Precipitation=No + SevereWeather=No
+0.11051139864448552,Congestion=Medium + DayType=Weekday + Precipitation=No + Time=Evening
+0.12630930375847196,Congestion=Medium + DayType=Weekday + Precipitation=No + Visibility=Normal
+0.10491682070240296,Congestion=Medium + DayType=Weekday + SevereWeather=No + Time=Evening
+0.12374614910659273,Congestion=Medium + DayType=Weekday + SevereWeather=No + Visibility=Normal
+0.10223043746149106,Congestion=Medium + DayType=Weekday + Time=Evening + Visibility=Normal
+0.0904497843499692,Congestion=Medium + DayType=Weekend + Holiday=No + Precipitation=No
+0.08335181762168824,Congestion=Medium + DayType=Weekend + Holiday=No + SevereWeather=No
+0.04640788662969809,Congestion=Medium + DayType=Weekend + Holiday=No + Time=Evening
+0.030363524337646334,Congestion=Medium + DayType=Weekend + Holiday=No + Time=MorningPeak
+0.07805298829328404,Congestion=Medium + DayType=Weekend + Holiday=No + Visibility=Normal
+0.08056685150955022,Congestion=Medium + DayType=Weekend + Precipitation=No + SevereWeather=No
+0.04431300061614295,Congestion=Medium + DayType=Weekend + Precipitation=No + Time=Evening
+0.07521873074553297,Congestion=Medium + DayType=Weekend + Precipitation=No + Visibility=Normal
+0.04209488601355515,Congestion=Medium + DayType=Weekend + SevereWeather=No + Time=Evening
+0.07341959334565619,Congestion=Medium + DayType=Weekend + SevereWeather=No + Visibility=Normal
+0.040739371534195934,Congestion=Medium + DayType=Weekend + Time=Evening + Visibility=Normal
+0.2022920517560074,Congestion=Medium + Holiday=No + Precipitation=No + SevereWeather=No
+0.14999383857054838,Congestion=Medium + Holiday=No + Precipitation=No + Time=Evening
+0.03046210720887246,Congestion=Medium + Holiday=No + Precipitation=No + Time=MorningPeak
+0.03423290203327172,Congestion=Medium + Holiday=No + Precipitation=No + Time=Overnight
+0.03457794208256316,Congestion=Medium + Holiday=No + Precipitation=No + Visibility=Low
+0.19201478743068393,Congestion=Medium + Holiday=No + Precipitation=No + Visibility=Normal
+0.14282193468884782,Congestion=Medium + Holiday=No + SevereWeather=No + Time=Evening
+0.03134935304990758,Congestion=Medium + Holiday=No + SevereWeather=No + Time=Overnight
+0.18831792975970424,Congestion=Medium + Holiday=No + SevereWeather=No + Visibility=Normal
+0.13865680837954406,Congestion=Medium + Holiday=No + Time=Evening + Visibility=Normal
+0.1405791743684535,Congestion=Medium + Precipitation=No + SevereWeather=No + Time=Evening
+0.030609981515711645,Congestion=Medium + Precipitation=No + SevereWeather=No + Time=Overnight
+0.1900924214417745,Congestion=Medium + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.1371041281577326,Congestion=Medium + Precipitation=No + Time=Evening + Visibility=Normal
+0.13508317929759706,Congestion=Medium + SevereWeather=No + Time=Evening + Visibility=Normal
+0.22489217498459643,Congestion=Severe + DayType=Weekday + Holiday=No + Precipitation=No
+0.2166358595194085,Congestion=Severe + DayType=Weekday + Holiday=No + SevereWeather=No
+0.057942082563154654,Congestion=Severe + DayType=Weekday + Holiday=No + Time=EveningPeak
+0.08478126925446704,Congestion=Severe + DayType=Weekday + Holiday=No + Time=Midday
+0.0955268022181146,Congestion=Severe + DayType=Weekday + Holiday=No + Time=MorningPeak
+0.037683302526186076,Congestion=Severe + DayType=Weekday + Holiday=No + Visibility=Low
+0.20056685150955023,Congestion=Severe + DayType=Weekday + Holiday=No + Visibility=Normal
+0.20842883548983365,Congestion=Severe + DayType=Weekday + Precipitation=No + SevereWeather=No
+0.05562538508934073,Congestion=Severe + DayType=Weekday + Precipitation=No + Time=EveningPeak
+0.0811829944547135,Congestion=Severe + DayType=Weekday + Precipitation=No + Time=Midday
+0.09104128157732594,Congestion=Severe + DayType=Weekday + Precipitation=No + Time=MorningPeak
+0.033345656192236596,Congestion=Severe + DayType=Weekday + Precipitation=No + Visibility=Low
+0.19450400492914355,Congestion=Severe + DayType=Weekday + Precipitation=No + Visibility=Normal
+0.054688847812692544,Congestion=Severe + DayType=Weekday + SevereWeather=No + Time=EveningPeak
+0.08004929143561307,Congestion=Severe + DayType=Weekday + SevereWeather=No + Time=Midday
+0.08480591497227356,Congestion=Severe + DayType=Weekday + SevereWeather=No + Time=MorningPeak
+0.193271719038817,Congestion=Severe + DayType=Weekday + SevereWeather=No + Visibility=Normal
+0.05328404189772027,Congestion=Severe + DayType=Weekday + Time=EveningPeak + Visibility=Normal
+0.07709180529882932,Congestion=Severe + DayType=Weekday + Time=Midday + Visibility=Normal
+0.07292667898952557,Congestion=Severe + DayType=Weekday + Time=MorningPeak + Visibility=Normal
+0.21348120764017253,Congestion=Severe + Holiday=No + Precipitation=No + SevereWeather=No
+0.05678373382624769,Congestion=Severe + Holiday=No + Precipitation=No + Time=EveningPeak
+0.0866543438077634,Congestion=Severe + Holiday=No + Precipitation=No + Time=Midday
+0.08983364140480592,Congestion=Severe + Holiday=No + Precipitation=No + Time=MorningPeak
+0.034060382008626,Congestion=Severe + Holiday=No + Precipitation=No + Visibility=Low
+0.199211337030191,Congestion=Severe + Holiday=No + Precipitation=No + Visibility=Normal
+0.05587184226740604,Congestion=Severe + Holiday=No + SevereWeather=No + Time=EveningPeak
+0.08549599507085644,Congestion=Severe + Holiday=No + SevereWeather=No + Time=Midday
+0.08359827479975354,Congestion=Severe + Holiday=No + SevereWeather=No + Time=MorningPeak
+0.19805298829328405,Congestion=Severe + Holiday=No + SevereWeather=No + Visibility=Normal
+0.054269870609981515,Congestion=Severe + Holiday=No + Time=EveningPeak + Visibility=Normal
+0.0821441774491682,Congestion=Severe + Holiday=No + Time=Midday + Visibility=Normal
+0.07186691312384473,Congestion=Severe + Holiday=No + Time=MorningPeak + Visibility=Normal
+0.053850893407270485,Congestion=Severe + Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.0822181146025878,Congestion=Severe + Precipitation=No + SevereWeather=No + Time=Midday
+0.0803203943314849,Congestion=Severe + Precipitation=No + SevereWeather=No + Time=MorningPeak
+0.19226124460874924,Congestion=Severe + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.05269254467036352,Congestion=Severe + Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.07955637707948245,Congestion=Severe + Precipitation=No + Time=Midday + Visibility=Normal
+0.06969808995686999,Congestion=Severe + Precipitation=No + Time=MorningPeak + Visibility=Normal
+0.05256931608133087,Congestion=Severe + SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.07940850277264325,Congestion=Severe + SevereWeather=No + Time=Midday + Visibility=Normal
+0.06876155268022181,Congestion=Severe + SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.5779174368453481,DayType=Weekday + Holiday=No + Precipitation=No + SevereWeather=No
+0.06932840418977203,DayType=Weekday + Holiday=No + Precipitation=No + SevereWeather=Yes
+0.13762168823166976,DayType=Weekday + Holiday=No + Precipitation=No + Time=Evening
+0.0804682686383241,DayType=Weekday + Holiday=No + Precipitation=No + Time=EveningPeak
+0.16069008009858288,DayType=Weekday + Holiday=No + Precipitation=No + Time=Midday
+0.10595194085027726,DayType=Weekday + Holiday=No + Precipitation=No + Time=MorningPeak
+0.16251386321626618,DayType=Weekday + Holiday=No + Precipitation=No + Time=Overnight
+0.10203327171903882,DayType=Weekday + Holiday=No + Precipitation=No + Visibility=Low
+0.5452125693160813,DayType=Weekday + Holiday=No + Precipitation=No + Visibility=Normal
+0.13104128157732595,DayType=Weekday + Holiday=No + SevereWeather=No + Time=Evening
+0.07773259396179914,DayType=Weekday + Holiday=No + SevereWeather=No + Time=EveningPeak
+0.15369069624152804,DayType=Weekday + Holiday=No + SevereWeather=No + Time=Midday
+0.09678373382624769,DayType=Weekday + Holiday=No + SevereWeather=No + Time=MorningPeak
+0.14846580406654344,DayType=Weekday + Holiday=No + SevereWeather=No + Time=Overnight
+0.0719162045594578,DayType=Weekday + Holiday=No + SevereWeather=No + Visibility=Low
+0.5357979051139864,DayType=Weekday + Holiday=No + SevereWeather=No + Visibility=Normal
+0.04308071472581639,DayType=Weekday + Holiday=No + SevereWeather=Yes + Visibility=Low
+0.033764633394947625,DayType=Weekday + Holiday=No + SevereWeather=Yes + Visibility=Normal
+0.12685150955021565,DayType=Weekday + Holiday=No + Time=Evening + Visibility=Normal
+0.07642637091805299,DayType=Weekday + Holiday=No + Time=EveningPeak + Visibility=Normal
+0.14718422674060383,DayType=Weekday + Holiday=No + Time=Midday + Visibility=Normal
+0.08426370918052989,DayType=Weekday + Holiday=No + Time=MorningPeak + Visibility=Normal
+0.03691928527418361,DayType=Weekday + Holiday=No + Time=Overnight + Visibility=Low
+0.13483672211953174,DayType=Weekday + Holiday=No + Time=Overnight + Visibility=Normal
+0.13012939001848428,DayType=Weekday + Precipitation=No + SevereWeather=No + Time=Evening
+0.07677141096734443,DayType=Weekday + Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.1519901417128774,DayType=Weekday + Precipitation=No + SevereWeather=No + Time=Midday
+0.09587184226740604,DayType=Weekday + Precipitation=No + SevereWeather=No + Time=MorningPeak
+0.14762784966112139,DayType=Weekday + Precipitation=No + SevereWeather=No + Time=Overnight
+0.06659272951324707,DayType=Weekday + Precipitation=No + SevereWeather=No + Visibility=Low
+0.5357979051139864,DayType=Weekday + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.04007393715341959,DayType=Weekday + Precipitation=No + SevereWeather=Yes + Visibility=Low
+0.03329636475662354,DayType=Weekday + Precipitation=No + SevereWeather=Yes + Visibility=Normal
+0.12675292667898952,DayType=Weekday + Precipitation=No + Time=Evening + Visibility=Normal
+0.07613062230437462,DayType=Weekday + Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.14651879235982748,DayType=Weekday + Precipitation=No + Time=Midday + Visibility=Normal
+0.08455945779420826,DayType=Weekday + Precipitation=No + Time=MorningPeak + Visibility=Normal
+0.034553296364756625,DayType=Weekday + Precipitation=No + Time=Overnight + Visibility=Low
+0.1351324707332101,DayType=Weekday + Precipitation=No + Time=Overnight + Visibility=Normal
+0.1247566235366605,DayType=Weekday + SevereWeather=No + Time=Evening + Visibility=Normal
+0.0751694393099199,DayType=Weekday + SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.14425138632162662,DayType=Weekday + SevereWeather=No + Time=Midday + Visibility=Normal
+0.08256315465187923,DayType=Weekday + SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.13150955021565003,DayType=Weekday + SevereWeather=No + Time=Overnight + Visibility=Normal
+0.24584103512014788,DayType=Weekend + Holiday=No + Precipitation=No + SevereWeather=No
+0.057523105360443624,DayType=Weekend + Holiday=No + Precipitation=No + Time=Evening
+0.03378927911275416,DayType=Weekend + Holiday=No + Precipitation=No + Time=EveningPeak
+0.06794824399260628,DayType=Weekend + Holiday=No + Precipitation=No + Time=Midday
+0.04502772643253235,DayType=Weekend + Holiday=No + Precipitation=No + Time=MorningPeak
+0.06858903265557609,DayType=Weekend + Holiday=No + Precipitation=No + Time=Overnight
+0.04199630314232902,DayType=Weekend + Holiday=No + Precipitation=No + Visibility=Low
+0.23088108441158348,DayType=Weekend + Holiday=No + Precipitation=No + Visibility=Normal
+0.05456561922365989,DayType=Weekend + Holiday=No + SevereWeather=No + Time=Evening
+0.03258163894023414,DayType=Weekend + Holiday=No + SevereWeather=No + Time=EveningPeak
+0.06545902649414664,DayType=Weekend + Holiday=No + SevereWeather=No + Time=Midday
+0.040616142945163275,DayType=Weekend + Holiday=No + SevereWeather=No + Time=MorningPeak
+0.0622550831792976,DayType=Weekend + Holiday=No + SevereWeather=No + Time=Overnight
+0.22681454097350584,DayType=Weekend + Holiday=No + SevereWeather=No + Visibility=Normal
+0.05279112754158965,DayType=Weekend + Holiday=No + Time=Evening + Visibility=Normal
+0.03162045594577942,DayType=Weekend + Holiday=No + Time=EveningPeak + Visibility=Normal
+0.06210720887245841,DayType=Weekend + Holiday=No + Time=Midday + Visibility=Normal
+0.03620455945779421,DayType=Weekend + Holiday=No + Time=MorningPeak + Visibility=Normal
+0.05707948243992606,DayType=Weekend + Holiday=No + Time=Overnight + Visibility=Normal
+0.05274183610597659,DayType=Weekend + Precipitation=No + SevereWeather=No + Time=Evening
+0.031102895871842267,DayType=Weekend + Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.06262476894639557,DayType=Weekend + Precipitation=No + SevereWeather=No + Time=Midday
+0.03930991990141713,DayType=Weekend + Precipitation=No + SevereWeather=No + Time=MorningPeak
+0.06006161429451633,DayType=Weekend + Precipitation=No + SevereWeather=No + Time=Overnight
+0.21919901417128773,DayType=Weekend + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.05099199014171288,DayType=Weekend + Precipitation=No + Time=Evening + Visibility=Normal
+0.030191004313000615,DayType=Weekend + Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.05954405422057917,DayType=Weekend + Precipitation=No + Time=Midday + Visibility=Normal
+0.035095502156500306,DayType=Weekend + Precipitation=No + Time=MorningPeak + Visibility=Normal
+0.055058533579790514,DayType=Weekend + Precipitation=No + Time=Overnight + Visibility=Normal
+0.050252618607516945,DayType=Weekend + SevereWeather=No + Time=Evening + Visibility=Normal
+0.05917436845348121,DayType=Weekend + SevereWeather=No + Time=Midday + Visibility=Normal
+0.03386321626617375,DayType=Weekend + SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.05353049907578558,DayType=Weekend + SevereWeather=No + Time=Overnight + Visibility=Normal
+0.17804066543438077,Holiday=No + Precipitation=No + SevereWeather=No + Time=Evening
+0.1048675292667899,Holiday=No + Precipitation=No + SevereWeather=No + Time=EveningPeak
+0.20855206407886628,Holiday=No + Precipitation=No + SevereWeather=No + Time=Midday
+0.13099199014171287,Holiday=No + Precipitation=No + SevereWeather=No + Time=MorningPeak
+0.20130622304374615,Holiday=No + Precipitation=No + SevereWeather=No + Time=Overnight
+0.09059765865680838,Holiday=No + Precipitation=No + SevereWeather=No + Visibility=Low
+0.7331608133086877,Holiday=No + Precipitation=No + SevereWeather=No + Visibility=Normal
+0.053431916204559456,Holiday=No + Precipitation=No + SevereWeather=Yes + Visibility=Low
+0.0429328404189772,Holiday=No + Precipitation=No + SevereWeather=Yes + Visibility=Normal
+0.17276648182378312,Holiday=No + Precipitation=No + Time=Evening + Visibility=Normal
+0.1032162661737523,Holiday=No + Precipitation=No + Time=EveningPeak + Visibility=Normal
+0.20029574861367838,Holiday=No + Precipitation=No + Time=Midday + Visibility=Normal
+0.035218730745532965,Holiday=No + Precipitation=No + Time=MorningPeak + Visibility=Low
+0.11576093653727665,Holiday=No + Precipitation=No + Time=MorningPeak + Visibility=Normal
+0.0470486752926679,Holiday=No + Precipitation=No + Time=Overnight + Visibility=Low
+0.18405422057917437,Holiday=No + Precipitation=No + Time=Overnight + Visibility=Normal
+0.17040049291435613,Holiday=No + SevereWeather=No + Time=Evening + Visibility=Normal
+0.10223043746149106,Holiday=No + SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.1979297597042514,Holiday=No + SevereWeather=No + Time=Midday + Visibility=Normal
+0.11275415896487985,Holiday=No + SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.031423290203327174,Holiday=No + SevereWeather=No + Time=Overnight + Visibility=Low
+0.17929759704251386,Holiday=No + SevereWeather=No + Time=Overnight + Visibility=Normal
+0.16877387553912507,Precipitation=No + SevereWeather=No + Time=Evening + Visibility=Normal
+0.10060382008626001,Precipitation=No + SevereWeather=No + Time=EveningPeak + Visibility=Normal
+0.19497227356746766,Precipitation=No + SevereWeather=No + Time=Midday + Visibility=Normal
+0.11238447319778189,Precipitation=No + SevereWeather=No + Time=MorningPeak + Visibility=Normal
+0.17826247689463956,Precipitation=No + SevereWeather=No + Time=Overnight + Visibility=Normal

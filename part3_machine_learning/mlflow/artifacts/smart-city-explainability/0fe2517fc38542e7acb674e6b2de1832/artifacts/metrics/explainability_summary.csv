@@ -1,0 +1,3 @@
+task,model_file,estimator,original_features,transformed_features,background_rows,explained_rows,local_output,local_reconstruction_error,top_feature,top_mean_absolute_shap
+regression,random_forest_regressor.joblib,RandomForestRegressor,24,24,200,500,6692.902990842125,0.0016769980184108135,hour_cos,1628.1144213901425
+classification,random_forest_classifier.joblib,RandomForestClassifier,24,24,200,500,0.9924711969801294,3.0326717183060126e-05,hour_cos,0.10390618678275365
